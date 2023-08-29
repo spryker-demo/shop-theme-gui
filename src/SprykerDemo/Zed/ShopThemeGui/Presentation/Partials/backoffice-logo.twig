@@ -1,0 +1,8 @@
+{% if not backofficeLogoUrl is empty %}
+    <style>
+        .zed-logo {
+            background: center/contain no-repeat url("{{ backofficeLogoUrl }}");
+        }
+    </style>
+{% endif %}
+<a href="/" class="{{ class }} zed-logo"></a>

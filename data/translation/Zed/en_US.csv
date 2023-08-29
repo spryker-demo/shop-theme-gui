@@ -1,0 +1,2 @@
+shop-themes.error.blank_name,Please select at least one store.
+shop-themes.error.store_already_used_in_active_theme,"You can assign only stores that are not used in active themes while the current theme is also active."

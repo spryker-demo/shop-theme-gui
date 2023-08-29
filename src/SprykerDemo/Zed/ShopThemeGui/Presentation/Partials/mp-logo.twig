@@ -1,0 +1,12 @@
+{% if not mpLogoUrl is empty %}
+    <style>
+        .spy-logo--full {
+            background: center/contain no-repeat url("{{ mpLogoUrl }}");
+        }
+
+        .mp-layout-main-cnt__logo .spy-logo {
+            background-position-x: center;
+            background-size: contain;
+        }
+    </style>
+{% endif %}

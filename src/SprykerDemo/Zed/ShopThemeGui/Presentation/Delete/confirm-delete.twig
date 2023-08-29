@@ -1,0 +1,36 @@
+{% extends '@Gui/Layout/layout.twig' %}
+
+{% set widget_title = 'Warning' %}
+{% block section_title widget_title | trans %}
+
+{% block action %}
+    {{ parent() }}
+    {{ backActionButton('/shop-theme-gui', 'List themes' | trans) }}
+{% endblock %}
+
+{% block content %}
+
+    {% embed '@Gui/Partials/widget.twig' %}
+
+        {% block widget_content %}
+            <div class="row">
+                <div class="col-sm-12">
+                    <p>{{ "You are trying to delete theme" | trans }}: <b>{{ theme.name }}</b></p>
+                    <p>{{ "It will be deleted from everywhere" | trans }}</p>
+                </div>
+            </div>
+            <hr/>
+            <div class="row">
+                <div class="col-sm-12">
+                    <a href="{{ app.request.headers.get('referer') }}" class="btn btn-back">{{ 'Back' | trans }}</a>
+                    {{ form_start(themeDeleteConfirmForm) }}
+                    <input type="hidden" name="id-theme" value="{{ theme.idShopTheme }}" />
+                    <input type="submit" class="btn btn-danger safe-submit" value="{{ 'Delete' | trans }}" />
+                    {{ form_end(themeDeleteConfirmForm) }}
+                </div>
+            </div>
+        {% endblock %}
+
+    {% endembed %}
+
+{% endblock %}

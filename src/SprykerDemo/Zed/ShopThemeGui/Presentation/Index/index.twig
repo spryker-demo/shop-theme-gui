@@ -1,0 +1,11 @@
+{% extends '@Gui/Layout/layout.twig' %}
+
+{% block section_title 'Themes' | trans %}
+
+{% block action %}
+    {{ createActionButton('/shop-theme-gui/create', 'Add New Theme' | trans) }}
+{% endblock %}
+
+{% block content %}
+    {{ themeTable|raw }}
+{% endblock %}
