@@ -62,7 +62,7 @@ class BackofficeLogoTwigFunctionProvider extends TwigFunctionProvider
     /**
      * @return callable|array
      */
-    public function getFunction()
+    public function getFunction(): callable|array
     {
         return [$this, 'getBackofficeLogo'];
     }

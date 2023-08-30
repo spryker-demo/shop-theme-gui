@@ -103,9 +103,9 @@ class ShopThemeGuiConfig extends AbstractBundleConfig
      *
      * @param string $fileSystemName
      *
-     * @return array
+     * @return mixed
      */
-    public function getFileSystemConfigByName(string $fileSystemName): array
+    public function getFileSystemConfigByName(string $fileSystemName)
     {
         return Config::get(FileSystemConstants::FILESYSTEM_SERVICE)[$fileSystemName];
     }
