@@ -109,7 +109,7 @@ class ThemeFormHandler implements ThemeFormHandlerInterface
     }
 
     /**
-     * @param array $formData
+     * @param array<string, mixed> $formData
      *
      * @return void
      */
@@ -127,11 +127,11 @@ class ThemeFormHandler implements ThemeFormHandlerInterface
     }
 
     /**
-     * @param array $formData
+     * @param array<string, mixed> $formData
      *
-     * @return array
+     * @return array<string, mixed>
      */
-    protected function setDefaultColor(array $formData): array
+    protected function setDefaultColor(mixed $formData): array
     {
         $tabColorKey = [
             'headerColor' => 'headerColor',

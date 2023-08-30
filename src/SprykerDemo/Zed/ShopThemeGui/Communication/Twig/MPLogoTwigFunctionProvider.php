@@ -60,15 +60,15 @@ class MPLogoTwigFunctionProvider extends TwigFunctionProvider
     }
 
     /**
-     * @return callable|array
+     * @return callable
      */
-    public function getFunction(): callable|array
+    public function getFunction(): callable
     {
         return [$this, 'getMPLogo'];
     }
 
     /**
-     * @return array
+     * @return array<string, mixed>
      */
     public function getOptions(): array
     {

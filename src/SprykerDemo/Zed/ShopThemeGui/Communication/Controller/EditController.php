@@ -36,9 +36,14 @@ class EditController extends AbstractThemeController
     public const MESSAGE_PAGE_DEACTIVATION_SUCCESS = 'Theme was deactivated successfully.';
 
     /**
+     * @var string
+     */
+    protected const DEFAULT_ERROR_MESSAGE = 'shop-themes.error.update_failed';
+
+    /**
      * @param \Symfony\Component\HttpFoundation\Request $request
      *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse|array
+     * @return \Symfony\Component\HttpFoundation\RedirectResponse|array<string, mixed>
      */
     public function indexAction(Request $request)
     {
@@ -87,7 +92,7 @@ class EditController extends AbstractThemeController
         $activateShopThemeActionResponseTransfer = $this->getFactory()->getShopThemeFacade()->activateTheme($idShopTheme);
 
         if (!$activateShopThemeActionResponseTransfer->getIsSuccess()) {
-            $this->addErrorMessage($activateShopThemeActionResponseTransfer->getErrorMessage());
+            $this->addErrorMessage($activateShopThemeActionResponseTransfer->getErrorMessage() ?? static::DEFAULT_ERROR_MESSAGE);
 
             return $this->redirectResponseExternal(static::THEME_LIST_URL);
         }

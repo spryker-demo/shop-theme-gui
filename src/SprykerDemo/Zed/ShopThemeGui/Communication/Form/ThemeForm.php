@@ -76,7 +76,7 @@ class ThemeForm extends AbstractType
     public const FRONTEND_GUI_FIELD_MP_LOGO_FILE_DELETE = 'deleteMPLogo';
 
     /**
-     * @var array
+     * @var array<string>
      */
     public const LOGO_ALLOWED_MIME_TYPES = ['image/gif', 'image/png', 'image/jpeg', 'image/bmp', 'image/webp'];
 
@@ -350,7 +350,7 @@ class ThemeForm extends AbstractType
 
     /**
      * @param \Symfony\Component\Form\FormBuilderInterface $builder
-     * @param array $options
+     * @param array<string, mixed> $options
      *
      * @return $this
      */
@@ -382,7 +382,7 @@ class ThemeForm extends AbstractType
 
     /**
      * @param \Symfony\Component\Form\FormBuilderInterface $builder
-     * @param array $options
+     * @param array<string, mixed> $options
      *
      * @return $this
      */
@@ -414,7 +414,7 @@ class ThemeForm extends AbstractType
 
     /**
      * @param \Symfony\Component\Form\FormBuilderInterface $builder
-     * @param array $options
+     * @param array<string, mixed> $options
      *
      * @return $this
      */

@@ -93,12 +93,11 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
     }
 
     /**
-     * @param array $data
-     * @param array $options
+     * @param mixed $data
      *
      * @return \Symfony\Component\Form\FormInterface
      */
-    public function getThemeForm(array $data = [], array $options = []): FormInterface
+    public function getThemeForm(mixed $data = []): FormInterface
     {
         return $this->getFormFactory()->create(ThemeForm::class, $data);
     }

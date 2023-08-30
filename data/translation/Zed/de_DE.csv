@@ -1,2 +1,3 @@
 shop-themes.error.blank_name,Bitte wählen Sie mindestens einen Shop aus.
 shop-themes.error.store_already_used_in_active_theme,"Sie können nur Stores zuweisen, die nicht in aktiven Themes verwendet werden, während das aktuelle Theme ebenfalls aktiv ist."
+shop-themes.error.update_failed,Update fehlgeschlagen.
