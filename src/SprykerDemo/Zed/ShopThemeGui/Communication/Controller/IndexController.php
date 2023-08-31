@@ -26,7 +26,7 @@ class IndexController extends AbstractThemeController
     protected const PARAM_ID_THEME = 'id-theme';
 
     /**
-     * @return array
+     * @return array<string, mixed>
      */
     public function indexAction(): array
     {
@@ -52,7 +52,7 @@ class IndexController extends AbstractThemeController
     /**
      * @param \Symfony\Component\HttpFoundation\Request $request
      *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse|array
+     * @return \Symfony\Component\HttpFoundation\RedirectResponse|array<string, mixed>
      */
     public function duplicateAction(Request $request)
     {

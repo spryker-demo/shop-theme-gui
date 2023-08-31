@@ -139,7 +139,7 @@ class ThemeTable extends AbstractTable
     /**
      * @param \Spryker\Zed\Gui\Communication\Table\TableConfiguration $config
      *
-     * @return array
+     * @return array<int, array<string, mixed>>
      */
     protected function prepareData(TableConfiguration $config): array
     {
@@ -178,7 +178,7 @@ class ThemeTable extends AbstractTable
     /**
      * @param \Propel\Runtime\Collection\ObjectCollection $themeCollection
      *
-     * @return array
+     * @return array<int, array<string, mixed>>
      */
     protected function formatThemeCollection(ObjectCollection $themeCollection): array
     {
@@ -194,7 +194,7 @@ class ThemeTable extends AbstractTable
     /**
      * @param \Orm\Zed\ShopTheme\Persistence\SpyShopTheme $shopTheme
      *
-     * @return array
+     * @return array<string, mixed>
      */
     protected function getThemeListRow(SpyShopTheme $shopTheme): array
     {
@@ -222,19 +222,18 @@ class ThemeTable extends AbstractTable
     }
 
     /**
-     * @param string $status
+     * @param string|null $status
      *
      * @return string
      */
-    public function generateStatusLabel(string $status): string
+    public function generateStatusLabel(?string $status): string
     {
         $statusLabels = [
             static::ACTIVE => $this->generateLabel('Active', 'label-success'),
             static::INACTIVE => $this->generateLabel('Inactive', 'label-danger'),
-
         ];
 
-        return $statusLabels[$status];
+        return $statusLabels[$status] ?? '';
     }
 
     /**
