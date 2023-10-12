@@ -7,6 +7,8 @@
 
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Controller;
 
+use Generated\Shared\Transfer\ShopThemeDataTransfer;
+use Generated\Shared\Transfer\ShopThemeTransfer;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
@@ -23,14 +25,18 @@ class CreateController extends AbstractThemeController
     {
         $form = $this
             ->getFactory()
-            ->getThemeForm()
+            ->getThemeForm((new ShopThemeTransfer())->setShopThemeData(new ShopThemeDataTransfer()))
             ->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $this->getFactory()->createThemeFormHandler()->handle($form, null);
-            $this->addSuccessMessage('Theme successfully created');
+            $shopThemeResponseTransfer = $this->getFactory()->getShopThemeFacade()->saveShopTheme($form->getData());
+            if ($shopThemeResponseTransfer->getIsSuccess()) {
+                $this->addSuccessMessage('Theme successfully created');
 
-            return $this->redirectResponse(static::THEME_LIST_URL);
+                return $this->redirectResponse(static::THEME_LIST_URL);
+            }
+
+            $this->addErrorMessage($shopThemeResponseTransfer->getErrorMessage());
         }
 
         return [

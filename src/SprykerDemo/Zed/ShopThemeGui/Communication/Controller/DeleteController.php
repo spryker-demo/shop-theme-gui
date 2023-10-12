@@ -7,6 +7,7 @@
 
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Controller;
 
+use Generated\Shared\Transfer\ShopThemeCriteriaTransfer;
 use Spryker\Zed\Kernel\Communication\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -57,7 +58,9 @@ class DeleteController extends AbstractController
             return $this->redirectResponse(static::THEME_LIST_URL);
         }
 
-        $shopThemeTransfer = $this->getFactory()->getShopThemeFacade()->findShopThemeById($idShopTheme);
+        $shopThemeTransfer = $this->getFactory()->getShopThemeFacade()->findShopTheme(
+            (new ShopThemeCriteriaTransfer())->setIdShopTheme($idShopTheme),
+        );
 
         if (!$shopThemeTransfer) {
             $this->addErrorMessage(static::MESSAGE_THEME_NOT_FOUND);

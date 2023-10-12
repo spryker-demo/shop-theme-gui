@@ -28,12 +28,17 @@ class ShopThemeGuiDependencyProvider extends AbstractBundleDependencyProvider
     /**
      * @var string
      */
-    public const SHOP_THEME_FACADE = 'SHOP_THEME_FACADE';
+    public const FACADE_SHOP_THEME = 'FACADE_SHOP_THEME';
 
     /**
      * @var string
      */
     public const PLUGIN_STORE_RELATION_FORM_TYPE = 'PLUGIN_STORE_RELATION_FORM_TYPE';
+
+    /**
+     * @var string
+     */
+    public const FACADE_STORE = 'FACADE_STORE';
 
     /**
      * @param \Spryker\Zed\Kernel\Container $container
@@ -46,6 +51,7 @@ class ShopThemeGuiDependencyProvider extends AbstractBundleDependencyProvider
         $container = $this->addShopThemeFacade($container);
         $container = $this->addShopThemeQuery($container);
         $container = $this->addStoreRelationFormTypePlugin($container);
+        $container = $this->addStoreFacade($container);
 
         return $container;
     }
@@ -71,7 +77,7 @@ class ShopThemeGuiDependencyProvider extends AbstractBundleDependencyProvider
      */
     protected function addShopThemeFacade(Container $container): Container
     {
-        $container->set(static::SHOP_THEME_FACADE, function (Container $container) {
+        $container->set(static::FACADE_SHOP_THEME, function (Container $container) {
             return $container->getLocator()->shopTheme()->facade();
         });
 
@@ -112,5 +118,19 @@ class ShopThemeGuiDependencyProvider extends AbstractBundleDependencyProvider
     protected function getStoreRelationFormTypePlugin(): FormTypeInterface
     {
         return new StoreRelationDropdownFormTypePlugin();
+    }
+
+    /**
+     * @param \Spryker\Zed\Kernel\Container $container
+     *
+     * @return \Spryker\Zed\Kernel\Container
+     */
+    protected function addStoreFacade(Container $container): Container
+    {
+        $container->set(static::FACADE_STORE, function (Container $container) {
+            return $container->getLocator()->store()->facade();
+        });
+
+        return $container;
     }
 }

@@ -8,43 +8,6 @@
                 <bundle>shop-theme-gui</bundle>
                 <controller>index</controller>
                 <action>index</action>
-                <pages>
-                    <theme-create>
-                        <label>Create theme</label>
-                        <title>Create theme</title>
-                        <bundle>shop-theme-gui</bundle>
-                        <controller>create</controller>
-                        <action>index</action>
-                        <visible>0</visible>
-                    </theme-create>
-
-                    <theme-edit>
-                        <label>Edit theme</label>
-                        <title>Edit theme</title>
-                        <bundle>shop-theme-gui</bundle>
-                        <controller>edit</controller>
-                        <action>index</action>
-                        <visible>0</visible>
-                    </theme-edit>
-
-                    <theme-delete>
-                        <label>Delete theme</label>
-                        <title>Delete theme</title>
-                        <bundle>shop-theme-gui</bundle>
-                        <controller>delete</controller>
-                        <action>confirm-delete</action>
-                        <visible>0</visible>
-                    </theme-delete>
-
-                    <theme-duplicate>
-                        <label>Duplicate theme</label>
-                        <title>Duplicate theme</title>
-                        <bundle>shop-theme-gui</bundle>
-                        <controller>index</controller>
-                        <action>duplicate</action>
-                        <visible>0</visible>
-                    </theme-duplicate>
-                </pages>
             </themes>
         </pages>
     </themes>

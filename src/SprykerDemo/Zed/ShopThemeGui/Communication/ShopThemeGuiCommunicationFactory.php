@@ -7,22 +7,23 @@
 
 namespace SprykerDemo\Zed\ShopThemeGui\Communication;
 
+use Generated\Shared\Transfer\ShopThemeTransfer;
 use Orm\Zed\ShopTheme\Persistence\SpyShopThemeQuery;
 use Spryker\Service\FileSystem\FileSystemServiceInterface;
 use Spryker\Zed\Kernel\Communication\AbstractCommunicationFactory;
 use Spryker\Zed\Kernel\Communication\Form\FormTypeInterface;
+use Spryker\Zed\Store\Business\StoreFacadeInterface;
 use SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ActivateThemeForm;
-use SprykerDemo\Zed\ShopThemeGui\Communication\Form\DataProvider\ThemeFormDataProvider;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\DeactivateThemeForm;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ThemeDeleteConfirmForm;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ThemeForm;
-use SprykerDemo\Zed\ShopThemeGui\Communication\FormHandler\ThemeFormHandler;
-use SprykerDemo\Zed\ShopThemeGui\Communication\FormHandler\ThemeFormHandlerInterface;
+use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ThemeFormFileUploadEventSubscriber;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Table\ThemeTable;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Twig\BackofficeLogoTwigFunctionProvider;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Twig\MPLogoTwigFunctionProvider;
 use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiDependencyProvider;
+use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormInterface;
 use Twig\TwigFunction;
@@ -41,15 +42,11 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
     }
 
     /**
-     * @return \SprykerDemo\Zed\ShopThemeGui\Communication\FormHandler\ThemeFormHandlerInterface
+     * @return \Symfony\Component\EventDispatcher\EventSubscriberInterface
      */
-    public function createThemeFormHandler(): ThemeFormHandlerInterface
+    public function createThemeFormFileUploadEventSubscriber(): EventSubscriberInterface
     {
-        return new ThemeFormHandler(
-            $this->getFileSystemService(),
-            $this->getShopThemeFacade(),
-            $this->getConfig(),
-        );
+        return new ThemeFormFileUploadEventSubscriber();
     }
 
     /**
@@ -81,7 +78,7 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
      */
     public function getShopThemeFacade(): ShopThemeFacadeInterface
     {
-        return $this->getProvidedDependency(ShopThemeGuiDependencyProvider::SHOP_THEME_FACADE);
+        return $this->getProvidedDependency(ShopThemeGuiDependencyProvider::FACADE_SHOP_THEME);
     }
 
     /**
@@ -97,17 +94,9 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
      *
      * @return \Symfony\Component\Form\FormInterface
      */
-    public function getThemeForm(mixed $data = []): FormInterface
+    public function getThemeForm(ShopThemeTransfer $data): FormInterface
     {
         return $this->getFormFactory()->create(ThemeForm::class, $data);
-    }
-
-    /**
-     * @return \SprykerDemo\Zed\ShopThemeGui\Communication\Form\DataProvider\ThemeFormDataProvider
-     */
-    public function createThemeFormDataProvider(): ThemeFormDataProvider
-    {
-        return new ThemeFormDataProvider($this->getShopThemeFacade());
     }
 
     /**
@@ -167,7 +156,7 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
      */
     public function createBackofficeLogoTwigFunctionProvider(): BackofficeLogoTwigFunctionProvider
     {
-        return new BackofficeLogoTwigFunctionProvider($this->getShopTHemeFacade());
+        return new BackofficeLogoTwigFunctionProvider($this->getShopTHemeFacade(), $this->getStoreFacade());
     }
 
     /**
@@ -175,6 +164,14 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
      */
     public function createMPLogoTwigFunctionProvider(): MPLogoTwigFunctionProvider
     {
-        return new MPLogoTwigFunctionProvider($this->getShopTHemeFacade());
+        return new MPLogoTwigFunctionProvider($this->getShopTHemeFacade(), $this->getStoreFacade());
+    }
+
+    /**
+     * @return \Spryker\Zed\Store\Business\StoreFacadeInterface
+     */
+    public function getStoreFacade(): StoreFacadeInterface
+    {
+        return $this->getProvidedDependency(ShopThemeGuiDependencyProvider::FACADE_STORE);
     }
 }

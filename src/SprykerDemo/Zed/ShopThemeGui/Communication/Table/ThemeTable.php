@@ -276,7 +276,7 @@ class ThemeTable extends AbstractTable
     protected function createDuplicateButton(int $idShopTheme): string
     {
         $duplicateThemeUrl = Url::generate(
-            '/shop-theme-gui/index/duplicate',
+            '/shop-theme-gui/duplicate',
             [
                 static::PARAM_ID_THEME => $idShopTheme,
             ],

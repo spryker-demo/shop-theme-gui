@@ -1,0 +1,25 @@
+{% extends '@Gui/Layout/layout.twig' %}
+
+{% block section_title 'Create theme' | trans %}
+
+{% block action %}
+    {{ parent() }}
+    {{ backActionButton('/shop-theme-gui', 'List themes' | trans) }}
+{% endblock %}
+
+{% block content %}
+    {% embed '@Gui/Partials/widget.twig' with { widget_title: 'Create theme' } %}
+        {% block widget_content %}
+            {% include '@ShopThemeGui/Partials/shop_theme_settings.twig' %}
+        {% endblock %}
+    {% endembed %}
+{% endblock %}
+
+{% block head_css %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ assetsPath('css/frontend-config-gui.css') }}"/>
+{% endblock %}
+
+{% block footer_js %}
+    {{ parent() }}
+{% endblock %}

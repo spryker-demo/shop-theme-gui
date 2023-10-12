@@ -13,17 +13,12 @@ use Symfony\Component\HttpFoundation\Request;
 /**
  * @method \SprykerDemo\Zed\ShopThemeGui\Communication\ShopThemeGuiCommunicationFactory getFactory()
  */
-class EditController extends AbstractThemeController
+class EditController extends BaseSaveController
 {
     /**
      * @var string
      */
     public const FILE_SYSTEM_NAME = 'logo';
-
-    /**
-     * @var string
-     */
-    protected const PARAM_ID_THEME = 'id-theme';
 
     /**
      * @var string
@@ -39,38 +34,6 @@ class EditController extends AbstractThemeController
      * @var string
      */
     protected const DEFAULT_ERROR_MESSAGE = 'shop-themes.error.update_failed';
-
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse|array<string, mixed>
-     */
-    public function indexAction(Request $request)
-    {
-        $idShopTheme = $this->castId($request->query->get(static::PARAM_ID_THEME));
-
-        $dataProvider = $this->getFactory()->createThemeFormDataProvider();
-        $formData = $dataProvider->getData($idShopTheme);
-
-        $form = $this
-            ->getFactory()
-            ->getThemeForm($formData)
-            ->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $this->getFactory()->createThemeFormHandler()->handle($form, $idShopTheme);
-            $this->addSuccessMessage('Theme successfully updated');
-
-            return $this->redirectResponse(static::THEME_LIST_URL);
-        }
-
-        return [
-            'form' => $form->createView(),
-            'logoFileConstraintsInfoText' => $this->getLogoConstraintsInfoText(),
-            'mpLogoFileConstraintsInfoText' => $this->getMPLogoConstraintsInfoText(),
-            'backofficeLogoFileConstraintsInfoText' => $this->getBackofficeLogoConstraintsInfoText(),
-        ];
-    }
 
     /**
      * @param \Symfony\Component\HttpFoundation\Request $request

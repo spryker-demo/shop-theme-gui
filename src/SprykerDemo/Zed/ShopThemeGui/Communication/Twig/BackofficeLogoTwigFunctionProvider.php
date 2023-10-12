@@ -8,8 +8,8 @@
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Twig;
 
 use Spryker\Shared\Twig\TwigFunctionProvider;
+use Spryker\Zed\Store\Business\StoreFacadeInterface;
 use SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface;
-use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiConfig;
 use Twig\Environment;
 
 class BackofficeLogoTwigFunctionProvider extends TwigFunctionProvider
@@ -25,11 +25,18 @@ class BackofficeLogoTwigFunctionProvider extends TwigFunctionProvider
     protected ShopThemeFacadeInterface $shopThemeFacade;
 
     /**
-     * @param \SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface $shopThemeFacade
+     * @var \Spryker\Zed\Store\Business\StoreFacadeInterface
      */
-    public function __construct(ShopThemeFacadeInterface $shopThemeFacade)
+    protected StoreFacadeInterface $storeFacade;
+
+    /**
+     * @param \SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface $shopThemeFacade
+     * @param \Spryker\Zed\Store\Business\StoreFacadeInterface $storeFacade
+     */
+    public function __construct(ShopThemeFacadeInterface $shopThemeFacade, StoreFacadeInterface $storeFacade)
     {
         $this->shopThemeFacade = $shopThemeFacade;
+        $this->storeFacade = $storeFacade;
     }
 
     /**
@@ -42,8 +49,8 @@ class BackofficeLogoTwigFunctionProvider extends TwigFunctionProvider
         Environment $environment,
         string $class = ''
     ): string {
-        $shopThemeTransfer = $this->shopThemeFacade->getActiveTheme();
-        $backofficeLogoUrl = $shopThemeTransfer->getData()[ShopThemeGuiConfig::FRONTEND_GUI_FIELD_BACKOFFICE_LOGO_FILE] ?? null;
+        $shopThemeTransfer = $this->shopThemeFacade->findActiveTheme($this->storeFacade->getCurrentStore(true));
+        $backofficeLogoUrl = $shopThemeTransfer->getShopThemeData()->getBackofficeLogoUrl() ?? null;
 
         return $environment->render('@ShopThemeGui/Partials/backoffice-logo.twig', [
             'backofficeLogoUrl' => $backofficeLogoUrl,
