@@ -41,6 +41,11 @@ class ShopThemeGuiDependencyProvider extends AbstractBundleDependencyProvider
     public const FACADE_STORE = 'FACADE_STORE';
 
     /**
+     * @var string
+     */
+    public const FACADE_TRANSLATOR = 'FACADE_TRANSLATOR';
+
+    /**
      * @param \Spryker\Zed\Kernel\Container $container
      *
      * @return \Spryker\Zed\Kernel\Container
@@ -52,6 +57,7 @@ class ShopThemeGuiDependencyProvider extends AbstractBundleDependencyProvider
         $container = $this->addShopThemeQuery($container);
         $container = $this->addStoreRelationFormTypePlugin($container);
         $container = $this->addStoreFacade($container);
+        $container = $this->addTranslatorFacade($container);
 
         return $container;
     }
@@ -129,6 +135,20 @@ class ShopThemeGuiDependencyProvider extends AbstractBundleDependencyProvider
     {
         $container->set(static::FACADE_STORE, function (Container $container) {
             return $container->getLocator()->store()->facade();
+        });
+
+        return $container;
+    }
+
+    /**
+     * @param \Spryker\Zed\Kernel\Container $container
+     *
+     * @return \Spryker\Zed\Kernel\Container
+     */
+    protected function addTranslatorFacade(Container $container): Container
+    {
+        $container->set(static::FACADE_TRANSLATOR, function (Container $container) {
+            return $container->getLocator()->translator()->facade();
         });
 
         return $container;

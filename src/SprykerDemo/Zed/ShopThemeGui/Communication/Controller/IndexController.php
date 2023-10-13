@@ -7,12 +7,13 @@
 
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Controller;
 
+use Spryker\Zed\Kernel\Communication\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
 /**
  * @method \SprykerDemo\Zed\ShopThemeGui\Communication\ShopThemeGuiCommunicationFactory getFactory()
  */
-class IndexController extends AbstractThemeController
+class IndexController extends AbstractController
 {
     /**
      * @var string

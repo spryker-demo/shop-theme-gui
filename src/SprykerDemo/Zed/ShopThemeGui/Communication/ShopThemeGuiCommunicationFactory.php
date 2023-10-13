@@ -13,8 +13,11 @@ use Spryker\Service\FileSystem\FileSystemServiceInterface;
 use Spryker\Zed\Kernel\Communication\AbstractCommunicationFactory;
 use Spryker\Zed\Kernel\Communication\Form\FormTypeInterface;
 use Spryker\Zed\Store\Business\StoreFacadeInterface;
+use Spryker\Zed\Translator\Business\TranslatorFacadeInterface;
 use SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ActivateThemeForm;
+use SprykerDemo\Zed\ShopThemeGui\Communication\Form\Constraint\UniqueShopThemeNameConstraint;
+use SprykerDemo\Zed\ShopThemeGui\Communication\Form\Constraint\ValidStoreRelationConstraint;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\DeactivateThemeForm;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ThemeDeleteConfirmForm;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ThemeForm;
@@ -26,6 +29,7 @@ use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiDependencyProvider;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\Validator\Constraint;
 use Twig\TwigFunction;
 
 /**
@@ -152,6 +156,22 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
     }
 
     /**
+     * @return \Symfony\Component\Validator\Constraint
+     */
+    public function createValidStoreRelationConstraint(): Constraint
+    {
+        return new ValidStoreRelationConstraint($this->getShopThemeFacade());
+    }
+
+    /**
+     * @return \Symfony\Component\Validator\Constraint
+     */
+    public function createUniqueShopThemeNameConstraint(): Constraint
+    {
+        return new UniqueShopThemeNameConstraint($this->getShopThemeFacade());
+    }
+
+    /**
      * @return \SprykerDemo\Zed\ShopThemeGui\Communication\Twig\BackofficeLogoTwigFunctionProvider
      */
     public function createBackofficeLogoTwigFunctionProvider(): BackofficeLogoTwigFunctionProvider
@@ -173,5 +193,13 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
     public function getStoreFacade(): StoreFacadeInterface
     {
         return $this->getProvidedDependency(ShopThemeGuiDependencyProvider::FACADE_STORE);
+    }
+
+    /**
+     * @return \Spryker\Zed\Translator\Business\TranslatorFacadeInterface
+     */
+    public function getTranslatorFacade(): TranslatorFacadeInterface
+    {
+        return $this->getProvidedDependency(ShopThemeGuiDependencyProvider::FACADE_TRANSLATOR);
     }
 }

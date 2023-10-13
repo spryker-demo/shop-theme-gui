@@ -9,12 +9,14 @@ namespace SprykerDemo\Zed\ShopThemeGui\Communication\Controller;
 
 use Generated\Shared\Transfer\ShopThemeDataTransfer;
 use Generated\Shared\Transfer\ShopThemeTransfer;
+use Spryker\Zed\Kernel\Communication\Controller\AbstractController;
+use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiConfig;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
  * @method \SprykerDemo\Zed\ShopThemeGui\Communication\ShopThemeGuiCommunicationFactory getFactory()
  */
-class CreateController extends AbstractThemeController
+class CreateController extends AbstractController
 {
     /**
      * @param \Symfony\Component\HttpFoundation\Request $request
@@ -33,7 +35,7 @@ class CreateController extends AbstractThemeController
             if ($shopThemeResponseTransfer->getIsSuccess()) {
                 $this->addSuccessMessage('Theme successfully created');
 
-                return $this->redirectResponse(static::THEME_LIST_URL);
+                return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
             }
 
             $this->addErrorMessage($shopThemeResponseTransfer->getErrorMessage());
@@ -41,9 +43,6 @@ class CreateController extends AbstractThemeController
 
         return [
             'form' => $form->createView(),
-            'logoFileConstraintsInfoText' => $this->getLogoConstraintsInfoText(),
-            'backofficeLogoFileConstraintsInfoText' => $this->getBackofficeLogoConstraintsInfoText(),
-            'mpLogoFileConstraintsInfoText' => $this->getMPLogoConstraintsInfoText(),
         ];
     }
 }

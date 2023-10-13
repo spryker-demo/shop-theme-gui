@@ -10,9 +10,15 @@ namespace SprykerDemo\Zed\ShopThemeGui\Communication\Controller;
 use Generated\Shared\Transfer\ShopThemeCriteriaTransfer;
 use Generated\Shared\Transfer\ShopThemeResponseTransfer;
 use Generated\Shared\Transfer\ShopThemeTransfer;
+use Spryker\Zed\Kernel\Communication\Controller\AbstractController;
+use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiConfig;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 
-class BaseSaveController extends AbstractThemeController
+/**
+ * @method \SprykerDemo\Zed\ShopThemeGui\Communication\ShopThemeGuiCommunicationFactory getFactory()
+ */
+class BaseSaveController extends AbstractController
 {
     /**
      * @var string
@@ -34,7 +40,7 @@ class BaseSaveController extends AbstractThemeController
      *
      * @return \Symfony\Component\HttpFoundation\RedirectResponse|array<string, mixed>
      */
-    public function indexAction(Request $request)
+    public function indexAction(Request $request): RedirectResponse|array
     {
         $idShopTheme = $this->castId($request->query->get(static::PARAM_ID_THEME));
 
@@ -47,7 +53,7 @@ class BaseSaveController extends AbstractThemeController
         if (!$shopThemeTransfer) {
             $this->addErrorMessage(static::SHOP_THEME_NOT_FOUND_MESSAGE, ['%s' => $idShopTheme]);
 
-            return $this->redirectResponse(static::THEME_LIST_URL);
+            return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
         }
 
         $form = $this
@@ -63,7 +69,7 @@ class BaseSaveController extends AbstractThemeController
             if ($shopThemeResponseTransfer->getIsSuccess()) {
                 $this->addSuccessMessage(static::SHOP_THEME_SAVED_SUCCESS_MESSAGE);
 
-                return $this->redirectResponse(static::THEME_LIST_URL);
+                return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
             }
 
             $this->addErrorMessage($shopThemeResponseTransfer->getErrorMessage());
@@ -71,9 +77,6 @@ class BaseSaveController extends AbstractThemeController
 
         return [
             'form' => $form->createView(),
-            'logoFileConstraintsInfoText' => $this->getLogoConstraintsInfoText(),
-            'mpLogoFileConstraintsInfoText' => $this->getMPLogoConstraintsInfoText(),
-            'backofficeLogoFileConstraintsInfoText' => $this->getBackofficeLogoConstraintsInfoText(),
         ];
     }
 

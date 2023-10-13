@@ -189,7 +189,7 @@
             {{ form_widget(form.deleteLogo) }}
         </p>
     </div>
-    <div>{{ logoFileConstraintsInfoText }}</div>
+    <div>{{ form.logoUploadedFile.vars.help }}</div>
 </fieldset>
 
 <fieldset class="color-fieldset">
@@ -212,7 +212,7 @@
             {{ form_widget(form.deleteBackofficeLogo) }}
         </p>
     </div>
-    <div>{{ backofficeLogoFileConstraintsInfoText }}</div>
+    <div>{{ form.backofficeLogoUploadedFile.vars.help }}</div>
 </fieldset>
 
 <fieldset class="color-fieldset">
@@ -235,7 +235,7 @@
             {{ form_widget(form.deleteMpLogo) }}
         </p>
     </div>
-    <div>{{ mpLogoFileConstraintsInfoText }}</div>
+    <div>{{ form.mpLogoUploadedFile.vars.help }}</div>
 </fieldset>
 
 <input type="submit" class="btn btn-primary safe-submit" value="{{ 'Save' | trans }}"/>

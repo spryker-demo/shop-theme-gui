@@ -9,7 +9,6 @@ namespace SprykerDemo\Zed\ShopThemeGui\Communication\Form;
 
 use Generated\Shared\Transfer\ShopThemeDataTransfer;
 use Generated\Shared\Transfer\ShopThemeTransfer;
-use Generated\Shared\Transfer\StoreRelationTransfer;
 use Spryker\Zed\Kernel\Communication\Form\AbstractType;
 use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiConfig;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
@@ -19,11 +18,9 @@ use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Validator\Constraints\Callback;
 use Symfony\Component\Validator\Constraints\File;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
-use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 /**
  * @method \SprykerDemo\Zed\ShopThemeGui\Communication\ShopThemeGuiCommunicationFactory getFactory()
@@ -31,28 +28,6 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
  */
 class ThemeForm extends AbstractType
 {
-    public const FIELD_THEME_NAME = ShopThemeGuiConfig::THEME_NAME;
-
-    /**
-     * @var array<string>
-     */
-    public const LOGO_ALLOWED_MIME_TYPES = ['image/gif', 'image/png', 'image/jpeg', 'image/bmp', 'image/webp'];
-
-    /**
-     * @var string
-     */
-    public const LOGO_MAX_IMAGE_SIZE = '10M';
-
-    /**
-     * @var string
-     */
-    protected const ERROR_MESSAGE_BLANK_NAME = 'shop-themes.error.blank_name';
-
-    /**
-     * @var string
-     */
-    protected const ERROR_MESSAGE_STORE_ALREADY_USED_IN_ACTIVE_THEME = 'shop-themes.error.store_already_used_in_active_theme';
-
     /**
      * @var string
      */
@@ -67,6 +42,13 @@ class ThemeForm extends AbstractType
      * @var string
      */
     public const MP_LOGO_UPLOADED_FILE = 'mpLogoUploadedFile';
+
+    /**
+     * @string
+     *
+     * @var string
+     */
+    protected const FORM_FILE_CONSTRAINT = 'shop-themes.form.file_constraint';
 
     /**
      * @param \Symfony\Component\OptionsResolver\OptionsResolver $resolver
@@ -121,6 +103,7 @@ class ThemeForm extends AbstractType
             'constraints' => [
                 new NotBlank(['message' => 'The name should not be blank']),
                 new Length(['max' => 255]),
+                $this->getFactory()->createUniqueShopThemeNameConstraint(),
             ],
         ]);
 
@@ -141,33 +124,7 @@ class ThemeForm extends AbstractType
                 'label' => false,
                 'required' => true,
                 'constraints' => [
-                    new Callback([
-                        'callback' => function (StoreRelationTransfer $storeRelation, ExecutionContextInterface $context): void {
-                            if (!count($storeRelation->getIdStores())) {
-                                $context->buildViolation(static::ERROR_MESSAGE_BLANK_NAME)
-                                    ->atPath('id_stores')
-                                    ->addViolation();
-                            }
-                        },
-                    ]),
-                    new Callback([
-                        'callback' => function ($storeRelation, ExecutionContextInterface $context): void {
-                            $rootForm = $context->getRoot();
-                            $data = $rootForm->getData();
-                            $shopThemeId = $data['id_shop_theme'] ?? null;
-                            if ($shopThemeId) {
-                                $isStoreRelationValid = $this->getFactory()
-                                    ->getShopThemeFacade()
-                                    ->validateStoreRelationForShopThemeByShopThemeId($shopThemeId, $storeRelation);
-
-                                if (!$isStoreRelationValid) {
-                                    $context->buildViolation(static::ERROR_MESSAGE_STORE_ALREADY_USED_IN_ACTIVE_THEME)
-                                        ->atPath('id_stores')
-                                        ->addViolation();
-                                }
-                            }
-                        },
-                    ]),
+                    $this->getFactory()->createValidStoreRelationConstraint(),
                 ],
             ],
         );
@@ -366,16 +323,21 @@ class ThemeForm extends AbstractType
         $builder->add(static::LOGO_UPLOADED_FILE, FileType::class, [
             'label' => false,
             'required' => false,
-            'help' => $options['data']['logoUrl'] ?? '',
+            'help' => $this->getFactory()->getTranslatorFacade()->trans(static::FORM_FILE_CONSTRAINT, [
+                'fileTypes' => $this->getAllowedFileTypes(),
+                'maxSize' => ShopThemeGuiConfig::LOGO_MAX_IMAGE_SIZE,
+                'width' => '230',
+                'height' => '69',
+            ]),
             'data_class' => null,
             'attr' => [
-                'accept' => implode(', ', static::LOGO_ALLOWED_MIME_TYPES),
+                'accept' => implode(', ', ShopThemeGuiConfig::LOGO_ALLOWED_MIME_TYPES),
             ],
             'mapped' => false,
             'constraints' => [
                 new File([
-                    'mimeTypes' => static::LOGO_ALLOWED_MIME_TYPES,
-                    'maxSize' => static::LOGO_MAX_IMAGE_SIZE,
+                    'mimeTypes' => ShopThemeGuiConfig::LOGO_ALLOWED_MIME_TYPES,
+                    'maxSize' => ShopThemeGuiConfig::LOGO_MAX_IMAGE_SIZE,
                 ]),
             ],
         ]);
@@ -405,16 +367,21 @@ class ThemeForm extends AbstractType
         $builder->add(static::BACKOFFICE_LOGO_UPLOADED_FILE, FileType::class, [
             'label' => false,
             'required' => false,
-            'help' => $options['data']['backofficeLogoUrl'] ?? '',
+            'help' => $this->getFactory()->getTranslatorFacade()->trans(static::FORM_FILE_CONSTRAINT, [
+                'fileTypes' => $this->getAllowedFileTypes(),
+                'maxSize' => ShopThemeGuiConfig::LOGO_MAX_IMAGE_SIZE,
+                'width' => '290',
+                'height' => '77',
+            ]),
             'data_class' => null,
             'mapped' => false,
             'attr' => [
-                'accept' => implode(', ', static::LOGO_ALLOWED_MIME_TYPES),
+                'accept' => implode(', ', ShopThemeGuiConfig::LOGO_ALLOWED_MIME_TYPES),
             ],
             'constraints' => [
                 new File([
-                    'mimeTypes' => static::LOGO_ALLOWED_MIME_TYPES,
-                    'maxSize' => static::LOGO_MAX_IMAGE_SIZE,
+                    'mimeTypes' => ShopThemeGuiConfig::LOGO_ALLOWED_MIME_TYPES,
+                    'maxSize' => ShopThemeGuiConfig::LOGO_MAX_IMAGE_SIZE,
                 ]),
             ],
         ]);
@@ -444,16 +411,21 @@ class ThemeForm extends AbstractType
         $builder->add(static::MP_LOGO_UPLOADED_FILE, FileType::class, [
             'label' => false,
             'required' => false,
-            'help' => $options['data']['mpLogoUrl'] ?? '',
+            'help' => $this->getFactory()->getTranslatorFacade()->trans(static::FORM_FILE_CONSTRAINT, [
+                'fileTypes' => $this->getAllowedFileTypes(),
+                'maxSize' => ShopThemeGuiConfig::LOGO_MAX_IMAGE_SIZE,
+                'width' => '200',
+                'height' => '72',
+            ]),
             'data_class' => null,
             'mapped' => false,
             'attr' => [
-                'accept' => implode(', ', static::LOGO_ALLOWED_MIME_TYPES),
+                'accept' => implode(', ', ShopThemeGuiConfig::LOGO_ALLOWED_MIME_TYPES),
             ],
             'constraints' => [
                 new File([
-                    'mimeTypes' => static::LOGO_ALLOWED_MIME_TYPES,
-                    'maxSize' => static::LOGO_MAX_IMAGE_SIZE,
+                    'mimeTypes' => ShopThemeGuiConfig::LOGO_ALLOWED_MIME_TYPES,
+                    'maxSize' => ShopThemeGuiConfig::LOGO_MAX_IMAGE_SIZE,
                 ]),
             ],
         ]);
@@ -470,5 +442,15 @@ class ThemeForm extends AbstractType
         ]);
 
         return $this;
+    }
+
+    /**
+     * @return string
+     */
+    protected function getAllowedFileTypes(): string
+    {
+        return implode(', ', array_map(static function ($item) {
+            return explode('/', $item)[1];
+        }, ShopThemeGuiConfig::LOGO_ALLOWED_MIME_TYPES));
     }
 }

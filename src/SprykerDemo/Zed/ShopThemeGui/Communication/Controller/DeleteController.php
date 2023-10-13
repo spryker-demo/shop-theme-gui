@@ -9,6 +9,7 @@ namespace SprykerDemo\Zed\ShopThemeGui\Communication\Controller;
 
 use Generated\Shared\Transfer\ShopThemeCriteriaTransfer;
 use Spryker\Zed\Kernel\Communication\Controller\AbstractController;
+use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiConfig;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException;
@@ -22,11 +23,6 @@ class DeleteController extends AbstractController
      * @var string
      */
     protected const PARAM_ID_THEME = 'id-theme';
-
-    /**
-     * @var string
-     */
-    public const THEME_LIST_URL = '/shop-theme-gui';
 
     /**
      * @var string
@@ -55,7 +51,7 @@ class DeleteController extends AbstractController
         if (!$idShopTheme) {
             $this->addErrorMessage(static::MESSAGE_ID_THEME_EXTRACT_ERROR);
 
-            return $this->redirectResponse(static::THEME_LIST_URL);
+            return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
         }
 
         $shopThemeTransfer = $this->getFactory()->getShopThemeFacade()->findShopTheme(
@@ -65,7 +61,7 @@ class DeleteController extends AbstractController
         if (!$shopThemeTransfer) {
             $this->addErrorMessage(static::MESSAGE_THEME_NOT_FOUND);
 
-            return $this->redirectResponse(static::THEME_LIST_URL);
+            return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
         }
 
         $userDeleteConfirmForm = $this->getFactory()->getThemeDeleteConfirmForm();
@@ -94,7 +90,7 @@ class DeleteController extends AbstractController
         if (!$themeDeleteConfirmForm->isSubmitted() || !$themeDeleteConfirmForm->isValid()) {
             $this->addErrorMessage('CSRF token is not valid.');
 
-            return $this->redirectResponseExternal(static::THEME_LIST_URL);
+            return $this->redirectResponseExternal(ShopThemeGuiConfig::THEME_LIST_URL);
         }
 
         $idConfig = $this->castId($request->request->get(static::PARAM_ID_THEME));
@@ -102,12 +98,12 @@ class DeleteController extends AbstractController
         if (!$idConfig) {
             $this->addErrorMessage(static::MESSAGE_ID_THEME_EXTRACT_ERROR);
 
-            return $this->redirectResponse(static::THEME_LIST_URL);
+            return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
         }
         $this->getFactory()->getShopThemeFacade()->deleteShopTheme($idConfig);
 
         $this->addSuccessMessage(static::MESSAGE_THEME_DELETE_SUCCESS);
 
-        return $this->redirectResponse(static::THEME_LIST_URL);
+        return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
     }
 }

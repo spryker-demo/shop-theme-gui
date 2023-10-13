@@ -7,6 +7,7 @@
 
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Controller;
 
+use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiConfig;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -15,11 +16,6 @@ use Symfony\Component\HttpFoundation\Request;
  */
 class EditController extends BaseSaveController
 {
-    /**
-     * @var string
-     */
-    public const FILE_SYSTEM_NAME = 'logo';
-
     /**
      * @var string
      */
@@ -49,7 +45,7 @@ class EditController extends BaseSaveController
         if (!$form->isSubmitted() || !$form->isValid()) {
             $this->addErrorMessage('CSRF token is not valid.');
 
-            return $this->redirectResponseExternal(static::THEME_LIST_URL);
+            return $this->redirectResponseExternal(ShopThemeGuiConfig::THEME_LIST_URL);
         }
 
         $activateShopThemeActionResponseTransfer = $this->getFactory()->getShopThemeFacade()->activateTheme($idShopTheme);
@@ -57,12 +53,12 @@ class EditController extends BaseSaveController
         if (!$activateShopThemeActionResponseTransfer->getIsSuccess()) {
             $this->addErrorMessage($activateShopThemeActionResponseTransfer->getErrorMessage() ?? static::DEFAULT_ERROR_MESSAGE);
 
-            return $this->redirectResponseExternal(static::THEME_LIST_URL);
+            return $this->redirectResponseExternal(ShopThemeGuiConfig::THEME_LIST_URL);
         }
 
         $this->addSuccessMessage(static::MESSAGE_PAGE_ACTIVATION_SUCCESS);
 
-        return $this->redirectResponse(static::THEME_LIST_URL);
+        return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
     }
 
     /**
@@ -84,13 +80,13 @@ class EditController extends BaseSaveController
         if (!$form->isSubmitted() || !$form->isValid()) {
             $this->addErrorMessage('CSRF token is not valid.');
 
-            return $this->redirectResponseExternal(static::THEME_LIST_URL);
+            return $this->redirectResponseExternal(ShopThemeGuiConfig::THEME_LIST_URL);
         }
 
         $this->getFactory()->getShopThemeFacade()->deactivateTheme($idShopTheme);
 
         $this->addSuccessMessage(static::MESSAGE_PAGE_DEACTIVATION_SUCCESS);
 
-        return $this->redirectResponse(static::THEME_LIST_URL);
+        return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
     }
 }
