@@ -50,7 +50,7 @@ class MPLogoTwigFunctionProvider extends TwigFunctionProvider
         string $class = ''
     ): string {
         $shopThemeTransfer = $this->shopThemeFacade->findActiveTheme($this->storeFacade->getCurrentStore(true));
-        $mpLogoUrl = $shopThemeTransfer ? $shopThemeTransfer->getShopThemeData()->getMpLogoUrl() : null;
+        $mpLogoUrl = $shopThemeTransfer && $shopThemeTransfer->getShopThemeData() ? $shopThemeTransfer->getShopThemeData()->getMpLogoUrl() : null;
 
         return $environment->render('@ShopThemeGui/Partials/mp-logo.twig', [
             'mpLogoUrl' => $mpLogoUrl,

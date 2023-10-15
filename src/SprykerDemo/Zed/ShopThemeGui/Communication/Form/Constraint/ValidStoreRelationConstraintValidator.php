@@ -27,7 +27,7 @@ class ValidStoreRelationConstraintValidator extends ConstraintValidator
 
         $rootForm = $this->context->getRoot();
 
-        /** @var \SprykerDemo\Zed\ShopThemeGui\Communication\Form\Constraint\ShopThemeTransfer $shopThemeTransfer */
+        /** @var \Generated\Shared\Transfer\ShopThemeTransfer $shopThemeTransfer */
         $shopThemeTransfer = $rootForm->getData();
         $shopThemeId = $shopThemeTransfer->getIdShopTheme();
 

@@ -19,6 +19,11 @@ use Symfony\Component\HttpFoundation\Request;
 class CreateController extends AbstractController
 {
     /**
+     * @var string
+     */
+    protected const SHOP_THEME_CREATE_ERROR_MESSAGE = 'Shop theme was not created successfully.';
+
+    /**
      * @param \Symfony\Component\HttpFoundation\Request $request
      *
      * @return \Symfony\Component\HttpFoundation\RedirectResponse|array<string, mixed>
@@ -38,7 +43,7 @@ class CreateController extends AbstractController
                 return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
             }
 
-            $this->addErrorMessage($shopThemeResponseTransfer->getErrorMessage());
+            $this->addErrorMessage($shopThemeResponseTransfer->getErrorMessage() ?? static::SHOP_THEME_CREATE_ERROR_MESSAGE);
         }
 
         return [

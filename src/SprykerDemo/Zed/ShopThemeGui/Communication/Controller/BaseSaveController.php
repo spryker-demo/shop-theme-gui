@@ -33,6 +33,11 @@ class BaseSaveController extends AbstractController
     /**
      * @var string
      */
+    protected const SHOP_THEME_SAVE_ERROR_MESSAGE = 'Shop theme was not saved successfully.';
+
+    /**
+     * @var string
+     */
     protected const SHOP_THEME_NOT_FOUND_MESSAGE = 'Theme with id %s doesn\'t exist';
 
     /**
@@ -72,7 +77,7 @@ class BaseSaveController extends AbstractController
                 return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
             }
 
-            $this->addErrorMessage($shopThemeResponseTransfer->getErrorMessage());
+            $this->addErrorMessage($shopThemeResponseTransfer->getErrorMessage() ?? static::SHOP_THEME_SAVE_ERROR_MESSAGE);
         }
 
         return [

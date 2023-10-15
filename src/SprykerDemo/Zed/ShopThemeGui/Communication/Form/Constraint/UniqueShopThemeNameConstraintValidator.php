@@ -27,13 +27,13 @@ class UniqueShopThemeNameConstraintValidator extends ConstraintValidator
 
         $rootForm = $this->context->getRoot();
 
-        /** @var \SprykerDemo\Zed\ShopThemeGui\Communication\Form\Constraint\ShopThemeTransfer $shopThemeTransfer */
+        /** @var \Generated\Shared\Transfer\ShopThemeTransfer $shopThemeTransfer */
         $shopThemeTransfer = $rootForm->getData();
         $shopThemeId = $shopThemeTransfer->getIdShopTheme();
 
         $shopThemeCriteriaTransfer = (new ShopThemeCriteriaTransfer())->setShopThemeName($value);
 
-        if ($shopThemeTransfer->getIdShopTheme()) {
+        if ($shopThemeId !== null) {
             $shopThemeCriteriaTransfer->setExcludedShopThemeIds([$shopThemeId]);
         }
 

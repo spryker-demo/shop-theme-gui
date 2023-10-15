@@ -50,7 +50,7 @@ class BackofficeLogoTwigFunctionProvider extends TwigFunctionProvider
         string $class = ''
     ): string {
         $shopThemeTransfer = $this->shopThemeFacade->findActiveTheme($this->storeFacade->getCurrentStore(true));
-        $backofficeLogoUrl = $shopThemeTransfer ? $shopThemeTransfer->getShopThemeData()->getBackofficeLogoUrl() : null;
+        $backofficeLogoUrl = $shopThemeTransfer && $shopThemeTransfer->getShopThemeData() ? $shopThemeTransfer->getShopThemeData()->getBackofficeLogoUrl() : null;
 
         return $environment->render('@ShopThemeGui/Partials/backoffice-logo.twig', [
             'backofficeLogoUrl' => $backofficeLogoUrl,

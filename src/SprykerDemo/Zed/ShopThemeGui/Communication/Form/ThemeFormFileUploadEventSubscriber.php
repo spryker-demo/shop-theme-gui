@@ -38,6 +38,10 @@ class ThemeFormFileUploadEventSubscriber implements EventSubscriberInterface
         /** @var \Generated\Shared\Transfer\ShopThemeTransfer $shopThemeTransfer */
         $shopThemeTransfer = $formEvent->getForm()->getData();
 
+        if ($shopThemeTransfer->getShopThemeData() === null) {
+            return;
+        }
+
         if ($formData[ThemeForm::LOGO_UPLOADED_FILE] instanceof UploadedFile && !isset($formData[ShopThemeDataTransfer::DELETE_LOGO])) {
             $shopThemeTransfer->getShopThemeData()->setLogoFile($this->mapUploadedFileToFileTransfer($formData[ThemeForm::LOGO_UPLOADED_FILE]));
         }

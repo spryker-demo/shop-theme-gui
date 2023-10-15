@@ -94,13 +94,13 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
     }
 
     /**
-     * @param mixed $data
+     * @param \Generated\Shared\Transfer\ShopThemeTransfer $shopThemeTransfer
      *
      * @return \Symfony\Component\Form\FormInterface
      */
-    public function getThemeForm(ShopThemeTransfer $data): FormInterface
+    public function getThemeForm(ShopThemeTransfer $shopThemeTransfer): FormInterface
     {
-        return $this->getFormFactory()->create(ThemeForm::class, $data);
+        return $this->getFormFactory()->create(ThemeForm::class, $shopThemeTransfer);
     }
 
     /**
