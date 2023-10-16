@@ -18,11 +18,6 @@ class ShopThemeGuiDependencyProvider extends AbstractBundleDependencyProvider
     /**
      * @var string
      */
-    public const SERVICE_FILE_SYSTEM = 'SERVICE_FILE_SYSTEM';
-
-    /**
-     * @var string
-     */
     public const SHOP_THEME_QUERY = 'SHOP_THEME_QUERY';
 
     /**
@@ -52,26 +47,11 @@ class ShopThemeGuiDependencyProvider extends AbstractBundleDependencyProvider
      */
     public function provideCommunicationLayerDependencies(Container $container): Container
     {
-        $container = $this->addFileSystemService($container);
         $container = $this->addShopThemeFacade($container);
         $container = $this->addShopThemeQuery($container);
         $container = $this->addStoreRelationFormTypePlugin($container);
         $container = $this->addStoreFacade($container);
         $container = $this->addTranslatorFacade($container);
-
-        return $container;
-    }
-
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
-    protected function addFileSystemService(Container $container): Container
-    {
-        $container->set(static::SERVICE_FILE_SYSTEM, function (Container $container) {
-            return $container->getLocator()->fileSystem()->service();
-        });
 
         return $container;
     }

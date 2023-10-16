@@ -9,7 +9,6 @@ namespace SprykerDemo\Zed\ShopThemeGui\Communication;
 
 use Generated\Shared\Transfer\ShopThemeTransfer;
 use Orm\Zed\ShopTheme\Persistence\SpyShopThemeQuery;
-use Spryker\Service\FileSystem\FileSystemServiceInterface;
 use Spryker\Zed\Kernel\Communication\AbstractCommunicationFactory;
 use Spryker\Zed\Kernel\Communication\Form\FormTypeInterface;
 use Spryker\Zed\Store\Business\StoreFacadeInterface;
@@ -101,14 +100,6 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
     public function getThemeForm(ShopThemeTransfer $shopThemeTransfer): FormInterface
     {
         return $this->getFormFactory()->create(ThemeForm::class, $shopThemeTransfer);
-    }
-
-    /**
-     * @return \Spryker\Service\FileSystem\FileSystemServiceInterface
-     */
-    public function getFileSystemService(): FileSystemServiceInterface
-    {
-        return $this->getProvidedDependency(ShopThemeGuiDependencyProvider::SERVICE_FILE_SYSTEM);
     }
 
     /**

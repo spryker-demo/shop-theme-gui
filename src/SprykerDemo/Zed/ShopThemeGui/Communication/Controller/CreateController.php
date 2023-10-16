@@ -24,6 +24,11 @@ class CreateController extends AbstractController
     protected const SHOP_THEME_CREATE_ERROR_MESSAGE = 'Shop theme was not created successfully.';
 
     /**
+     * @var string
+     */
+    protected const SHOP_THEME_CREATE_SUCCESS_MESSAGE = 'Theme successfully created';
+
+    /**
      * @param \Symfony\Component\HttpFoundation\Request $request
      *
      * @return \Symfony\Component\HttpFoundation\RedirectResponse|array<string, mixed>
@@ -38,7 +43,7 @@ class CreateController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $shopThemeResponseTransfer = $this->getFactory()->getShopThemeFacade()->saveShopTheme($form->getData());
             if ($shopThemeResponseTransfer->getIsSuccess()) {
-                $this->addSuccessMessage('Theme successfully created');
+                $this->addSuccessMessage(self::SHOP_THEME_CREATE_SUCCESS_MESSAGE);
 
                 return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
             }

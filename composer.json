@@ -5,15 +5,14 @@
     "license": "proprietary",
     "require": {
         "php": ">=8.0",
-        "spryker-demo/shop-theme": "* as 1.0.0",
-        "spryker/config": "^3.5.2",
-        "spryker/file-system": "^2.0.0",
+        "spryker-demo/shop-theme": "^0.1.0",
         "spryker/gui": "^3.47.1",
         "spryker/kernel": "^3.70.0",
         "spryker/propel-orm": "^1.17.0",
-        "spryker/ramsey-uuid": "^1.0.0 || ^2.0.0",
         "spryker/store-gui": "^1.1.0",
+        "spryker/store": "^1.16.1",
         "spryker/symfony": "^3.11.0",
+        "spryker/translator": "^1.8.0",
         "spryker/twig": "^3.18.0",
         "spryker/util-text": "^1.5.1"
     },
