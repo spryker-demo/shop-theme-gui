@@ -2,4 +2,4 @@ shop-themes.error.blank_name,Please select at least one store.
 shop-themes.error.store_already_used_in_active_theme,"You can assign only stores that are not used in active themes while the current theme is also active."
 shop-themes.error.update_failed,Update failed.
 shop-themes.error.name_is_not_unique,Shop theme name must be unique
-shop-themes.form.file_constraint,"Allowed file types: fileTypes (Max size: maxSize). Recommended size:width(px) x height(px)"
+shop-themes.form.file_constraint,"Allowed file types: fileTypes (Max size: maxSize). Recommended size: width(px) x height(px)"
