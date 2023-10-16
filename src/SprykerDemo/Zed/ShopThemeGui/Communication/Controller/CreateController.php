@@ -43,7 +43,7 @@ class CreateController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $shopThemeResponseTransfer = $this->getFactory()->getShopThemeFacade()->saveShopTheme($form->getData());
             if ($shopThemeResponseTransfer->getIsSuccess()) {
-                $this->addSuccessMessage(self::SHOP_THEME_CREATE_SUCCESS_MESSAGE);
+                $this->addSuccessMessage(static::SHOP_THEME_CREATE_SUCCESS_MESSAGE);
 
                 return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
             }
