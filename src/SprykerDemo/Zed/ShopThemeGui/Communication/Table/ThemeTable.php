@@ -17,43 +17,34 @@ use Spryker\Zed\Gui\Communication\Table\AbstractTable;
 use Spryker\Zed\Gui\Communication\Table\TableConfiguration;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ActivateThemeForm;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\DeactivateThemeForm;
+use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiConfig;
 
 class ThemeTable extends AbstractTable
 {
     /**
      * @var string
      */
-    public const ACTIONS = 'Actions';
+    protected const ACTIONS = 'Actions';
 
     /**
      * @var string
      */
-    public const COL_ID = 'id_shop_theme';
+    protected const COL_ID = 'id_shop_theme';
 
     /**
      * @var string
      */
-    public const COL_NAME = 'name';
+    protected const COL_NAME = 'name';
 
     /**
      * @var string
      */
-    public const COL_STATUS = 'status';
+    protected const COL_STATUS = 'status';
 
     /**
      * @var string
      */
-    public const COL_STORE_RELATION = 'store_relation';
-
-    /**
-     * @var string
-     */
-    public const ACTIVE = 'active';
-
-    /**
-     * @var string
-     */
-    public const INACTIVE = 'inactive';
+    protected const COL_STORE_RELATION = 'store_relation';
 
     /**
      * @var \Orm\Zed\ShopTheme\Persistence\SpyShopThemeQuery
@@ -65,22 +56,22 @@ class ThemeTable extends AbstractTable
      *
      * @var string
      */
-    public const CONFIRM_DELETE_THEME_URL = '/shop-theme-gui/delete/confirm-delete';
+    protected const CONFIRM_DELETE_THEME_URL = '/shop-theme-gui/delete/confirm-delete';
 
     /**
      * @var string
      */
-    public const URL_THEME_ACTIVATE = '/shop-theme-gui/edit/activate';
+    protected const URL_THEME_ACTIVATE = '/shop-theme-gui/edit/activate';
 
     /**
      * @var string
      */
-    public const URL_THEME_DEACTIVATE = '/shop-theme-gui/edit/deactivate';
+    protected const URL_THEME_DEACTIVATE = '/shop-theme-gui/edit/deactivate';
 
     /**
      * @var string
      */
-    public const PARAM_ID_THEME = 'id-theme';
+    protected const PARAM_ID_THEME = 'id-theme';
 
     /**
      * @param \Orm\Zed\ShopTheme\Persistence\SpyShopThemeQuery $shopThemeQuery
@@ -229,8 +220,8 @@ class ThemeTable extends AbstractTable
     public function generateStatusLabel(?string $status): string
     {
         $statusLabels = [
-            static::ACTIVE => $this->generateLabel('Active', 'label-success'),
-            static::INACTIVE => $this->generateLabel('Inactive', 'label-danger'),
+            ShopThemeGuiConfig::STATUS_ACTIVE => $this->generateLabel('Active', 'label-success'),
+            ShopThemeGuiConfig::STATUS_INACTIVE => $this->generateLabel('Inactive', 'label-danger'),
         ];
 
         return $statusLabels[$status] ?? '';
@@ -243,7 +234,7 @@ class ThemeTable extends AbstractTable
      */
     protected function generateStatusChangeButton(SpyShopTheme $shopTheme): string
     {
-        if ($shopTheme->getStatus() === static::ACTIVE) {
+        if ($shopTheme->getStatus() === ShopThemeGuiConfig::STATUS_ACTIVE) {
             return $this->generateFormButton(
                 Url::generate(
                     static::URL_THEME_DEACTIVATE,

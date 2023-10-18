@@ -11,14 +11,14 @@ use Orm\Zed\ShopTheme\Persistence\SpyShopThemeQuery;
 use Spryker\Zed\Kernel\AbstractBundleDependencyProvider;
 use Spryker\Zed\Kernel\Communication\Form\FormTypeInterface;
 use Spryker\Zed\Kernel\Container;
-use Spryker\Zed\StoreGui\Communication\Plugin\Form\StoreRelationDropdownFormTypePlugin;
+use SprykerDemo\Zed\ShopThemeGui\Exception\MissingStoreRelationFormTypePluginException;
 
 class ShopThemeGuiDependencyProvider extends AbstractBundleDependencyProvider
 {
     /**
      * @var string
      */
-    public const SHOP_THEME_QUERY = 'SHOP_THEME_QUERY';
+    public const QUERY_SHOP_THEME_QUERY = 'QUERY_SHOP_THEME_QUERY';
 
     /**
      * @var string
@@ -77,7 +77,7 @@ class ShopThemeGuiDependencyProvider extends AbstractBundleDependencyProvider
      */
     protected function addShopThemeQuery(Container $container): Container
     {
-        $container->set(static::SHOP_THEME_QUERY, $container->factory(function (): SpyShopThemeQuery {
+        $container->set(static::QUERY_SHOP_THEME_QUERY, $container->factory(function (): SpyShopThemeQuery {
             return SpyShopThemeQuery::create();
         }));
 
@@ -99,11 +99,20 @@ class ShopThemeGuiDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @throws \SprykerDemo\Zed\ShopThemeGui\Exception\MissingStoreRelationFormTypePluginException
+     *
      * @return \Spryker\Zed\Kernel\Communication\Form\FormTypeInterface
      */
     protected function getStoreRelationFormTypePlugin(): FormTypeInterface
     {
-        return new StoreRelationDropdownFormTypePlugin();
+        throw new MissingStoreRelationFormTypePluginException(
+            sprintf(
+                'Missing instance of %s! You need to configure StoreRelationFormType ' .
+                'in your own ShopThemeGuiDependencyProvider::getStoreRelationFormTypePlugin() ' .
+                'to be able to manage shop themes.',
+                FormTypeInterface::class,
+            ),
+        );
     }
 
     /**

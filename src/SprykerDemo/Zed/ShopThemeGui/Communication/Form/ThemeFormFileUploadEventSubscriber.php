@@ -63,7 +63,6 @@ class ThemeFormFileUploadEventSubscriber implements EventSubscriberInterface
     protected function mapUploadedFileToFileTransfer(UploadedFile $uploadedFile): FileTransfer
     {
         return (new FileTransfer())->setFileContent($uploadedFile->getContent())
-           ->setFileName($uploadedFile->getClientOriginalName())
-           ->setContentType($uploadedFile->getMimeType());
+           ->setFileName($uploadedFile->getClientOriginalName());
     }
 }

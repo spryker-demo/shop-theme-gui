@@ -13,14 +13,14 @@ use Symfony\Component\Validator\Constraint;
 class UniqueShopThemeNameConstraint extends Constraint
 {
     /**
-     * @var \SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface
-     */
-    protected ShopThemeFacadeInterface $shopThemeFacade;
-
-    /**
      * @var string
      */
     protected const ERROR_MESSAGE_NAME_IS_NOT_UNIQUE = 'shop-themes.error.name_is_not_unique';
+
+    /**
+     * @var \SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface
+     */
+    protected ShopThemeFacadeInterface $shopThemeFacade;
 
     /**
      * @param \SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface $shopThemeFacade

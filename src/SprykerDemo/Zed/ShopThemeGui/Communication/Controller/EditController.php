@@ -40,7 +40,7 @@ class EditController extends BaseSaveController
     {
         $idShopTheme = $this->castId($request->query->get(static::PARAM_ID_THEME));
 
-        $form = $this->getFactory()->createActivateThemeForm()->handleRequest($request);
+        $form = $this->getFactory()->getActivateThemeForm()->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
             $this->addErrorMessage('CSRF token is not valid.');
@@ -48,7 +48,7 @@ class EditController extends BaseSaveController
             return $this->redirectResponseExternal(ShopThemeGuiConfig::THEME_LIST_URL);
         }
 
-        $activateShopThemeActionResponseTransfer = $this->getFactory()->getShopThemeFacade()->activateTheme($idShopTheme);
+        $activateShopThemeActionResponseTransfer = $this->getFactory()->getShopThemeFacade()->activateThemeById($idShopTheme);
 
         if (!$activateShopThemeActionResponseTransfer->getIsSuccess()) {
             $this->addErrorMessage($activateShopThemeActionResponseTransfer->getErrorMessage() ?? static::DEFAULT_ERROR_MESSAGE);
@@ -75,7 +75,7 @@ class EditController extends BaseSaveController
     {
         $idShopTheme = $this->castId($request->query->get(static::PARAM_ID_THEME));
 
-        $form = $this->getFactory()->createDeactivateThemeForm()->handleRequest($request);
+        $form = $this->getFactory()->getDeactivateThemeForm()->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
             $this->addErrorMessage('CSRF token is not valid.');
@@ -83,7 +83,7 @@ class EditController extends BaseSaveController
             return $this->redirectResponseExternal(ShopThemeGuiConfig::THEME_LIST_URL);
         }
 
-        $this->getFactory()->getShopThemeFacade()->deactivateTheme($idShopTheme);
+        $this->getFactory()->getShopThemeFacade()->deactivateThemeById($idShopTheme);
 
         $this->addSuccessMessage(static::MESSAGE_PAGE_DEACTIVATION_SUCCESS);
 

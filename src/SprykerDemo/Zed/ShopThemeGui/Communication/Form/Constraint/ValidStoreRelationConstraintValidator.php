@@ -8,6 +8,7 @@
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Form\Constraint;
 
 use Generated\Shared\Transfer\StoreRelationTransfer;
+use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiConfig;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 
@@ -32,6 +33,10 @@ class ValidStoreRelationConstraintValidator extends ConstraintValidator
         $shopThemeId = $shopThemeTransfer->getIdShopTheme();
 
         if (!$shopThemeId || !$value instanceof StoreRelationTransfer) {
+            return;
+        }
+
+        if ($shopThemeTransfer->getStatus() !== ShopThemeGuiConfig::STATUS_ACTIVE) {
             return;
         }
 

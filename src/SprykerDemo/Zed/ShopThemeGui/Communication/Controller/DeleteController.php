@@ -100,7 +100,7 @@ class DeleteController extends AbstractController
 
             return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
         }
-        $this->getFactory()->getShopThemeFacade()->deleteShopTheme($idConfig);
+        $this->getFactory()->getShopThemeFacade()->deleteShopThemeById($idConfig);
 
         $this->addSuccessMessage(static::MESSAGE_THEME_DELETE_SUCCESS);
 

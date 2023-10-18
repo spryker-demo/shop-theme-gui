@@ -55,7 +55,7 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
     /**
      * @return \Symfony\Component\Form\FormInterface
      */
-    public function createActivateThemeForm(): FormInterface
+    public function getActivateThemeForm(): FormInterface
     {
         return $this->getFormFactory()->create(ActivateThemeForm::class);
     }
@@ -63,7 +63,7 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
     /**
      * @return \Symfony\Component\Form\FormInterface
      */
-    public function createDeactivateThemeForm(): FormInterface
+    public function getDeactivateThemeForm(): FormInterface
     {
         return $this->getFormFactory()->create(DeactivateThemeForm::class);
     }
@@ -73,7 +73,7 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
      */
     public function getShopThemeQuery(): SpyShopThemeQuery
     {
-        return $this->getProvidedDependency(ShopThemeGuiDependencyProvider::SHOP_THEME_QUERY);
+        return $this->getProvidedDependency(ShopThemeGuiDependencyProvider::QUERY_SHOP_THEME_QUERY);
     }
 
     /**
