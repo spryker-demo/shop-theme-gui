@@ -14,7 +14,7 @@ class ShopThemeGuiConfig extends AbstractBundleConfig
     /**
      * @var array<string>
      */
-    public const LOGO_ALLOWED_MIME_TYPES = ['image/gif', 'image/png', 'image/jpeg', 'image/bmp', 'image/webp'];
+    public const LOGO_ALLOWED_MIME_TYPES = ['image/gif', 'image/png', 'image/jpeg', 'image/bmp', 'image/webp', 'image/svg+xml'];
 
     /**
      * @var string
