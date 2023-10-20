@@ -85,6 +85,8 @@ class ThemeForm extends AbstractType
                 ->addButtonSecondaryColorField($builder)
                 ->addBackofficeThemeColorField($builder)
                 ->addMerchantPortalThemeColorField($builder)
+                ->addMerchantPortalThemeDarkColorField($builder)
+                ->addMerchantPortalThemeLightColorField($builder)
                 ->addLogoUploadField($builder, $options)
                 ->addBackofficeLogoUploadField($builder, $options)
                 ->addMPLogoUploadField($builder, $options);
@@ -309,6 +311,46 @@ class ThemeForm extends AbstractType
         $builder->add(ShopThemeDataTransfer::MP_THEME_COLOR, ColorType::class, [
             'label' => 'MP theme color',
             'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::MP_THEME_COLOR,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addMerchantPortalThemeDarkColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::MP_THEME_DARK_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::MP_THEME_DARK_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::MP_THEME_DARK_COLOR, ColorType::class, [
+            'label' => 'MP theme dark color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::MP_THEME_DARK_COLOR,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addMerchantPortalThemeLightColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::MP_THEME_LIGHT_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::MP_THEME_LIGHT_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::MP_THEME_LIGHT_COLOR, ColorType::class, [
+            'label' => 'MP theme light color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::MP_THEME_LIGHT_COLOR,
         ]);
 
         return $this;

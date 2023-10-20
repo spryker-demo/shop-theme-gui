@@ -1,3 +1,13 @@
+{% import _self as macros %}
+
+{% macro colorRow(form, fieldName) %}
+    <div class="color-row">
+        {{ form_widget(form[fieldName ~ 'Enabled'], {'label': false}) }}
+        {{ form_widget(form[fieldName]) }}
+        {{ form_label(form[fieldName]) }}
+    </div>
+{% endmacro %}
+
 {{ form_start(form, {'attr': {'class': 'color-form'}}) }}
 <fieldset class="color-fieldset">
     {{ form_row(form.name) }}
@@ -12,77 +22,35 @@
 <fieldset class="color-fieldset">
     <legend class="color-legend">Header Colors</legend>
 
-    <div class="color-row">
-        {{ form_widget(form.headerColorEnabled, {'label': false}) }}
-        {{ form_widget(form.headerColor) }}
-        {{ form_label(form.headerColor) }}
-    </div>
-    <div class="color-row">
-        {{ form_widget(form.headerTopbarColorEnabled, {'label': false}) }}
-        {{ form_widget(form.headerTopbarColor) }}
-        {{ form_label(form.headerTopbarColor) }}
-    </div>
-    <div class="color-row">
-        {{ form_widget(form.headerNavigationBackgroundEnabled, {'label': false}) }}
-        {{ form_widget(form.headerNavigationBackground) }}
-        {{ form_label(form.headerNavigationBackground) }}
-    </div>
-    <div class="color-row">
-        {{ form_widget(form.headerNavigationTextColorEnabled, {'label': false}) }}
-        {{ form_widget(form.headerNavigationTextColor) }}
-        {{ form_label(form.headerNavigationTextColor) }}
-    </div>
+    {{ macros.colorRow(form, 'headerColor') }}
+    {{ macros.colorRow(form, 'headerTopbarColor') }}
+    {{ macros.colorRow(form, 'headerNavigationBackground') }}
+    {{ macros.colorRow(form, 'headerNavigationTextColor') }}
 </fieldset>
 
 <fieldset class="color-fieldset">
     <legend class="color-legend">Footer Colors</legend>
-    <div class="color-row">
-        {{ form_widget(form.footerColorEnabled, {'label': false}) }}
-        {{ form_widget(form.footerColor) }}
-        {{ form_label(form.footerColor) }}
-    </div>
-    <div class="color-row">
-        {{ form_widget(form.footerBottomLineBackgroundEnabled, {'label': false}) }}
-        {{ form_widget(form.footerBottomLineBackground) }}
-        {{ form_label(form.footerBottomLineBackground) }}
-    </div>
-    <div class="color-row">
-        {{ form_widget(form.footerBottomLineTextColorEnabled, {'label': false}) }}
-        {{ form_widget(form.footerBottomLineTextColor) }}
-        {{ form_label(form.footerBottomLineTextColor) }}
-    </div>
+    {{ macros.colorRow(form, 'footerColor') }}
+    {{ macros.colorRow(form, 'footerBottomLineBackground') }}
+    {{ macros.colorRow(form, 'footerBottomLineTextColor') }}
 </fieldset>
 
 <fieldset class="color-fieldset">
     <legend class="color-legend">Buttons Colors</legend>
-    <div class="color-row">
-        {{ form_widget(form.buttonPrimaryColorEnabled, {'label': false}) }}
-        {{ form_widget(form.buttonPrimaryColor) }}
-        {{ form_label(form.buttonPrimaryColor) }}
-    </div>
-    <div class="color-row">
-        {{ form_widget(form.buttonSecondaryColorEnabled, {'label': false}) }}
-        {{ form_widget(form.buttonSecondaryColor) }}
-        {{ form_label(form.buttonSecondaryColor) }}
-    </div>
+    {{ macros.colorRow(form, 'buttonPrimaryColor') }}
+    {{ macros.colorRow(form, 'buttonSecondaryColor') }}
 </fieldset>
 
 <fieldset class="color-fieldset">
     <legend class="color-legend">BO Colors</legend>
-    <div class="color-row">
-        {{ form_widget(form.backofficeThemeColorEnabled, {'label': false}) }}
-        {{ form_widget(form.backofficeThemeColor) }}
-        {{ form_label(form.backofficeThemeColor) }}
-    </div>
+    {{ macros.colorRow(form, 'backofficeThemeColor') }}
 </fieldset>
 
 <fieldset class="color-fieldset">
     <legend class="color-legend">MP Colors</legend>
-    <div class="color-row">
-        {{ form_widget(form.mpThemeColorEnabled, {'label': false}) }}
-        {{ form_widget(form.mpThemeColor) }}
-        {{ form_label(form.mpThemeColor) }}
-    </div>
+    {{ macros.colorRow(form, 'mpThemeColor') }}
+    {{ macros.colorRow(form, 'mpThemeDarkColor') }}
+    {{ macros.colorRow(form, 'mpThemeLightColor') }}
 </fieldset>
 
 <fieldset class="color-fieldset">
