@@ -25,6 +25,7 @@ class BackofficeLogoTwigExtensionPlugin extends AbstractTwigExtensionPlugin
     {
         return [
             $this->getFactory()->createBackofficeLogoTwigFunction(),
+            $this->getFactory()->createGuiThemeFunction(),
         ];
     }
 }

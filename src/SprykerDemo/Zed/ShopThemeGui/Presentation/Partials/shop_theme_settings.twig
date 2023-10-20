@@ -68,6 +68,24 @@
 </fieldset>
 
 <fieldset class="color-fieldset">
+    <legend class="color-legend">BO Colors</legend>
+    <div class="color-row">
+        {{ form_widget(form.backofficeThemeColorEnabled, {'label': false}) }}
+        {{ form_widget(form.backofficeThemeColor) }}
+        {{ form_label(form.backofficeThemeColor) }}
+    </div>
+</fieldset>
+
+<fieldset class="color-fieldset">
+    <legend class="color-legend">MP Colors</legend>
+    <div class="color-row">
+        {{ form_widget(form.mpThemeColorEnabled, {'label': false}) }}
+        {{ form_widget(form.mpThemeColor) }}
+        {{ form_label(form.mpThemeColor) }}
+    </div>
+</fieldset>
+
+<fieldset class="color-fieldset">
     <legend class="color-legend">Shop Logo Upload</legend>
     <div class="color-row">
         {{ form_widget(form.logoUploadedFile) }}

@@ -83,6 +83,8 @@ class ThemeForm extends AbstractType
                 ->addFooterBottomlineTextColorField($builder)
                 ->addButtonPrimaryColorField($builder)
                 ->addButtonSecondaryColorField($builder)
+                ->addBackofficeThemeColorField($builder)
+                ->addMerchantPortalThemeColorField($builder)
                 ->addLogoUploadField($builder, $options)
                 ->addBackofficeLogoUploadField($builder, $options)
                 ->addMPLogoUploadField($builder, $options);
@@ -267,6 +269,46 @@ class ThemeForm extends AbstractType
         $builder->add(ShopThemeDataTransfer::FOOTER_BOTTOM_LINE_TEXT_COLOR, ColorType::class, [
             'label' => 'Footer copyright section text color',
             'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_BOTTOM_LINE_TEXT_COLOR,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addBackofficeThemeColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::BACKOFFICE_THEME_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::BACKOFFICE_THEME_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::BACKOFFICE_THEME_COLOR, ColorType::class, [
+            'label' => 'Backoffice theme color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::BACKOFFICE_THEME_COLOR,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addMerchantPortalThemeColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::MP_THEME_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::MP_THEME_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::MP_THEME_COLOR, ColorType::class, [
+            'label' => 'MP theme color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::MP_THEME_COLOR,
         ]);
 
         return $this;

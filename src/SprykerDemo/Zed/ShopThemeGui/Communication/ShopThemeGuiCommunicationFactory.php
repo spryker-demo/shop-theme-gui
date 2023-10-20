@@ -23,6 +23,7 @@ use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ThemeForm;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ThemeFormFileUploadEventSubscriber;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Table\ThemeTable;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Twig\BackofficeLogoTwigFunctionProvider;
+use SprykerDemo\Zed\ShopThemeGui\Communication\Twig\GuiThemeTwigFunctionProvider;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Twig\MPLogoTwigFunctionProvider;
 use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiDependencyProvider;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
@@ -147,6 +148,20 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
     }
 
     /**
+     * @return TwigFunction
+     */
+    public function createGuiThemeFunction(): TwigFunction
+    {
+        $functionProvider = $this->createGuiThemeTwigFunctionProvider();
+
+        return new TwigFunction(
+            $functionProvider->getFunctionName(),
+            $functionProvider->getFunction(),
+            $functionProvider->getOptions(),
+        );
+    }
+
+    /**
      * @return \Symfony\Component\Validator\Constraint
      */
     public function createValidStoreRelationConstraint(): Constraint
@@ -176,6 +191,14 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
     public function createMPLogoTwigFunctionProvider(): MPLogoTwigFunctionProvider
     {
         return new MPLogoTwigFunctionProvider($this->getShopTHemeFacade(), $this->getStoreFacade());
+    }
+
+    /**
+     * @return \SprykerDemo\Zed\ShopThemeGui\Communication\Twig\GuiThemeTwigFunctionProvider
+     */
+    public function createGuiThemeTwigFunctionProvider(): GuiThemeTwigFunctionProvider
+    {
+        return new GuiThemeTwigFunctionProvider($this->getShopThemeFacade(), $this->getStoreFacade());
     }
 
     /**

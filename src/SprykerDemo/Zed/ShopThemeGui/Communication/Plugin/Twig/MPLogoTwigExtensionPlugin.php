@@ -25,6 +25,7 @@ class MPLogoTwigExtensionPlugin extends AbstractTwigExtensionPlugin
     {
         return [
             $this->getFactory()->createMPLogoTwigFunction(),
+            $this->getFactory()->createGuiThemeFunction(),
         ];
     }
 }
