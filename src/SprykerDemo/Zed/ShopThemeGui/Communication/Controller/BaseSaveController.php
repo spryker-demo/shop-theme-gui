@@ -49,7 +49,7 @@ abstract class BaseSaveController extends AbstractController
 
         $shopThemeTransfer = $this->findShopThemeTransfer($idShopTheme);
 
-        if (!$shopThemeTransfer) {
+        if ($shopThemeTransfer === null) {
             $this->addErrorMessage(static::SHOP_THEME_NOT_FOUND_MESSAGE, ['%s' => $idShopTheme]);
 
             return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
