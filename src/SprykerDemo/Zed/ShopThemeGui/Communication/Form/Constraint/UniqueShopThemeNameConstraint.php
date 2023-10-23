@@ -40,16 +40,6 @@ class UniqueShopThemeNameConstraint extends Constraint
     }
 
     /**
-     * @param \SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface $shopThemeFacade
-     *
-     * @return void
-     */
-    public function setShopThemeFacade(ShopThemeFacadeInterface $shopThemeFacade): void
-    {
-        $this->shopThemeFacade = $shopThemeFacade;
-    }
-
-    /**
      * @return string
      */
     public function getMessage(): string

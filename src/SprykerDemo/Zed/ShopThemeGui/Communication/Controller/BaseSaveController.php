@@ -7,7 +7,6 @@
 
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Controller;
 
-use Generated\Shared\Transfer\ShopThemeCriteriaTransfer;
 use Generated\Shared\Transfer\ShopThemeTransfer;
 use Spryker\Zed\Kernel\Communication\Controller\AbstractController;
 use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiConfig;
@@ -17,7 +16,7 @@ use Symfony\Component\HttpFoundation\Request;
 /**
  * @method \SprykerDemo\Zed\ShopThemeGui\Communication\ShopThemeGuiCommunicationFactory getFactory()
  */
-class BaseSaveController extends AbstractController
+abstract class BaseSaveController extends AbstractController
 {
     /**
      * @var string
@@ -56,8 +55,7 @@ class BaseSaveController extends AbstractController
             return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
         }
 
-        $form = $this
-            ->getFactory()
+        $form = $this->getFactory()
             ->getThemeForm($shopThemeTransfer)
             ->handleRequest($request);
 
@@ -85,12 +83,5 @@ class BaseSaveController extends AbstractController
      *
      * @return \Generated\Shared\Transfer\ShopThemeTransfer|null
      */
-    protected function findShopThemeTransfer(int $idShopTheme): ?ShopThemeTransfer
-    {
-        return $this->getFactory()->getShopThemeFacade()->findShopTheme(
-            (new ShopThemeCriteriaTransfer())
-                ->setIdShopTheme($idShopTheme)
-                ->setWithStoreRelations(true),
-        );
-    }
+    abstract protected function findShopThemeTransfer(int $idShopTheme): ?ShopThemeTransfer;
 }

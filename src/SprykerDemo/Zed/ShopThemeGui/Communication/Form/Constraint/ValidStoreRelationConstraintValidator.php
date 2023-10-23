@@ -7,6 +7,7 @@
 
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Form\Constraint;
 
+use Generated\Shared\Transfer\ShopThemeCriteriaTransfer;
 use Generated\Shared\Transfer\StoreRelationTransfer;
 use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiConfig;
 use Symfony\Component\Validator\Constraint;
@@ -40,13 +41,18 @@ class ValidStoreRelationConstraintValidator extends ConstraintValidator
             return;
         }
 
-        $isStoreRelationValid = $constraint->getShopThemeFacade()
-            ->validateStoreRelationForShopThemeByShopThemeId($shopThemeId, $value);
+        $isActiveShopThemeExists = $constraint->getShopThemeFacade()->shopThemeExists(
+            (new ShopThemeCriteriaTransfer())->setStatus(ShopThemeGuiConfig::STATUS_ACTIVE)
+                ->setExcludedShopThemeIds([$shopThemeId])
+                ->setStoreIds($value->getIdStores()),
+        );
 
-        if (!$isStoreRelationValid) {
-            $this->context->buildViolation($constraint->getMessage())
-                ->atPath('id_stores')
-                ->addViolation();
+        if (!$isActiveShopThemeExists) {
+            return;
         }
+
+        $this->context->buildViolation($constraint->getMessage())
+            ->atPath('id_stores')
+            ->addViolation();
     }
 }

@@ -7,6 +7,8 @@
 
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Controller;
 
+use Generated\Shared\Transfer\ShopThemeCriteriaTransfer;
+use Generated\Shared\Transfer\ShopThemeTransfer;
 use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiConfig;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -66,6 +68,7 @@ class EditController extends BaseSaveController
      *
      * @return \Symfony\Component\HttpFoundation\RedirectResponse|array
      */
+
     /**
      * @param \Symfony\Component\HttpFoundation\Request $request
      *
@@ -88,5 +91,19 @@ class EditController extends BaseSaveController
         $this->addSuccessMessage(static::MESSAGE_PAGE_DEACTIVATION_SUCCESS);
 
         return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
+    }
+
+    /**
+     * @param int $idShopTheme
+     *
+     * @return \Generated\Shared\Transfer\ShopThemeTransfer|null
+     */
+    protected function findShopThemeTransfer(int $idShopTheme): ?ShopThemeTransfer
+    {
+        return $this->getFactory()->getShopThemeFacade()->findShopTheme(
+            (new ShopThemeCriteriaTransfer())
+                ->setIdShopTheme($idShopTheme)
+                ->setWithStoreRelations(true),
+        );
     }
 }

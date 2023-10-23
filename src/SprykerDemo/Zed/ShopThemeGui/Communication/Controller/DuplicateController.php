@@ -30,7 +30,7 @@ class DuplicateController extends BaseSaveController
                 ->setWithStoreRelations(true),
         );
 
-        if (!$shopThemeTransfer) {
+        if ($shopThemeTransfer === null) {
             return null;
         }
 
