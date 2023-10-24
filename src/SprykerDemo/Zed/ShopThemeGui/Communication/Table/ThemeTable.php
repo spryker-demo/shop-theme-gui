@@ -17,7 +17,6 @@ use Spryker\Zed\Gui\Communication\Table\AbstractTable;
 use Spryker\Zed\Gui\Communication\Table\TableConfiguration;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ActivateThemeForm;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\DeactivateThemeForm;
-use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiConfig;
 
 class ThemeTable extends AbstractTable
 {
@@ -45,6 +44,20 @@ class ThemeTable extends AbstractTable
      * @var string
      */
     protected const COL_STORE_RELATION = 'store_relation';
+
+    /**
+     * @uses \Orm\Zed\ShopTheme\Persistence\Map\SpyShopThemeTableMap::COL_STATUS_ACTIVE
+     *
+     * @var string
+     */
+    protected const STATUS_ACTIVE = 'active';
+
+    /**
+     * @uses \Orm\Zed\ShopTheme\Persistence\Map\SpyShopThemeTableMap::COL_STATUS_INACTIVE
+     *
+     * @var string
+     */
+    protected const STATUS_INACTIVE = 'inactive';
 
     /**
      * @var \Orm\Zed\ShopTheme\Persistence\SpyShopThemeQuery
@@ -220,8 +233,8 @@ class ThemeTable extends AbstractTable
     public function generateStatusLabel(?string $status): string
     {
         $statusLabels = [
-            ShopThemeGuiConfig::STATUS_ACTIVE => $this->generateLabel('Active', 'label-success'),
-            ShopThemeGuiConfig::STATUS_INACTIVE => $this->generateLabel('Inactive', 'label-danger'),
+            static::STATUS_ACTIVE => $this->generateLabel('Active', 'label-success'),
+            static::STATUS_INACTIVE => $this->generateLabel('Inactive', 'label-danger'),
         ];
 
         return $statusLabels[$status] ?? '';
@@ -234,7 +247,7 @@ class ThemeTable extends AbstractTable
      */
     protected function generateStatusChangeButton(SpyShopTheme $shopTheme): string
     {
-        if ($shopTheme->getStatus() === ShopThemeGuiConfig::STATUS_ACTIVE) {
+        if ($shopTheme->getStatus() === static::STATUS_ACTIVE) {
             return $this->generateFormButton(
                 Url::generate(
                     static::URL_THEME_DEACTIVATE,

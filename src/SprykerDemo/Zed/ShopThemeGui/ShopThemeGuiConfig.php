@@ -20,23 +20,4 @@ class ShopThemeGuiConfig extends AbstractBundleConfig
      * @var string
      */
     public const LOGO_MAX_IMAGE_SIZE = '10M';
-
-    /**
-     * @var string
-     */
-    public const THEME_LIST_URL = '/shop-theme-gui';
-
-    /**
-     * @uses \Orm\Zed\ShopTheme\Persistence\Map\SpyShopThemeTableMap::COL_STATUS_ACTIVE
-     *
-     * @var string
-     */
-    public const STATUS_ACTIVE = 'active';
-
-    /**
-     * @uses \Orm\Zed\ShopTheme\Persistence\Map\SpyShopThemeTableMap::COL_STATUS_INACTIVE
-     *
-     * @var string
-     */
-    public const STATUS_INACTIVE = 'inactive';
 }

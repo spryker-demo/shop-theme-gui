@@ -9,7 +9,6 @@ namespace SprykerDemo\Zed\ShopThemeGui\Communication\Controller;
 
 use Generated\Shared\Transfer\ShopThemeTransfer;
 use Spryker\Zed\Kernel\Communication\Controller\AbstractController;
-use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiConfig;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -52,7 +51,7 @@ abstract class BaseSaveController extends AbstractController
         if ($shopThemeTransfer === null) {
             $this->addErrorMessage(static::SHOP_THEME_NOT_FOUND_MESSAGE, ['%s' => $idShopTheme]);
 
-            return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
+            return $this->redirectResponse(RoutingConstants::THEME_LIST_URL);
         }
 
         $form = $this->getFactory()
@@ -67,7 +66,7 @@ abstract class BaseSaveController extends AbstractController
             if ($shopThemeResponseTransfer->getIsSuccess()) {
                 $this->addSuccessMessage(static::SHOP_THEME_SAVED_SUCCESS_MESSAGE);
 
-                return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
+                return $this->redirectResponse(RoutingConstants::THEME_LIST_URL);
             }
 
             $this->addErrorMessage($shopThemeResponseTransfer->getErrorMessage() ?? static::SHOP_THEME_SAVE_ERROR_MESSAGE);
