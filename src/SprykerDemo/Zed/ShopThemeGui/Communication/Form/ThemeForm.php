@@ -72,12 +72,29 @@ class ThemeForm extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
             $this
+                ->addHeaderTopBackgroundColorField($builder)
+                ->addHeaderTopTextColorField($builder)
+                ->addHeaderTopIconColorField($builder)
+                ->addHeaderMainBackgroundColorField($builder)
+                ->addHeaderMainTextColorField($builder)
+                ->addHeaderMainIconColorField($builder)
+                ->addHeaderBottomBackgroundColorField($builder)
+                ->addHeaderBottomTextColorField($builder)
+                ->addHeaderBottomIconColorField($builder)
+//                ->addFooterNewsletterSectionBackgroundColorField($builder)
+//                ->addFooterNewsletterSectionTextColorField($builder)
+//                ->addFooterNewsletterSectionIconColorField($builder)
+//                ->addFooterLogoSectionBackgroundColorField($builder)
+//                ->addFooterLogoSectionTextColorField($builder)
+//                ->addFooterLogoSectionIconColorField($builder)
+//                ->addFooterNavigationSectionBackgroundColorField($builder)
+//                ->addFooterNavigationSectionTextColorField($builder)
+//                ->addFooterNavigationSectionIconColorField($builder)
+//                ->addFooterCopyrightSectionBackgroundColorField($builder)
+//                ->addFooterCopyrightSectionTextColorField($builder)
+//                ->addFooterCopyrightSectionIconColorField($builder)
                 ->addThemeNameField($builder)
                 ->addStoreRelationForm($builder)
-                ->addHeaderColorField($builder)
-                ->addHeaderTopbarColorField($builder)
-                ->addHeaderNavigationBackgroundField($builder)
-                ->addHeaderNavigationTextColorField($builder)
                 ->addFooterColorField($builder)
                 ->addFooterBottomlineBackgroundField($builder)
                 ->addFooterBottomlineTextColorField($builder)
@@ -151,6 +168,186 @@ class ThemeForm extends AbstractType
         $builder->add(ShopThemeDataTransfer::HEADER_COLOR, ColorType::class, [
             'label' => 'Header background color',
             'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_COLOR,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addHeaderTopBackgroundColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::HEADER_TOP_BACKGROUND_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_TOP_BACKGROUND_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::HEADER_TOP_BACKGROUND_COLOR, ColorType::class, [
+            'label' => 'Header top background color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_TOP_BACKGROUND_COLOR,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addHeaderTopTextColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::HEADER_TOP_TEXT_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_TOP_TEXT_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::HEADER_TOP_TEXT_COLOR, ColorType::class, [
+            'label' => 'Header top text color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_TOP_TEXT_COLOR,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addHeaderTopIconColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::HEADER_TOP_ICON_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_TOP_ICON_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::HEADER_TOP_ICON_COLOR, ColorType::class, [
+            'label' => 'Header top icon color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_TOP_ICON_COLOR,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addHeaderMainBackgroundColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::HEADER_MAIN_BACKGROUND_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_MAIN_BACKGROUND_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::HEADER_MAIN_BACKGROUND_COLOR, ColorType::class, [
+            'label' => 'Header main background color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_MAIN_BACKGROUND_COLOR,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addHeaderMainTextColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::HEADER_MAIN_TEXT_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_MAIN_TEXT_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::HEADER_MAIN_TEXT_COLOR, ColorType::class, [
+            'label' => 'Header main text color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_MAIN_TEXT_COLOR,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addHeaderMainIconColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::HEADER_MAIN_ICON_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_MAIN_ICON_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::HEADER_MAIN_ICON_COLOR, ColorType::class, [
+            'label' => 'Header main icon color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_MAIN_ICON_COLOR,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addHeaderBottomBackgroundColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::HEADER_BOTTOM_BACKGROUND_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_BOTTOM_BACKGROUND_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::HEADER_BOTTOM_BACKGROUND_COLOR, ColorType::class, [
+            'label' => 'Header bottom background color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_BOTTOM_BACKGROUND_COLOR,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addHeaderBottomTextColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::HEADER_BOTTOM_TEXT_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_BOTTOM_TEXT_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::HEADER_BOTTOM_TEXT_COLOR, ColorType::class, [
+            'label' => 'Header bottom text color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_BOTTOM_TEXT_COLOR,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addHeaderBottomIconColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::HEADER_BOTTOM_ICON_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_BOTTOM_ICON_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::HEADER_BOTTOM_ICON_COLOR, ColorType::class, [
+            'label' => 'Header bottom icon color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_BOTTOM_ICON_COLOR,
         ]);
 
         return $this;
