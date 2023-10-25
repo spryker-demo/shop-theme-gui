@@ -48,10 +48,11 @@ class GuiThemeTwigFunctionProvider extends TwigFunctionProvider
      *
      * @return ShopThemeDataTransfer
      */
-    public function getShopThemeData(): ShopThemeDataTransfer {
+    public function getShopThemeData(): array
+    {
         $shopThemeTransfer = $this->shopThemeFacade->findActiveTheme($this->storeFacade->getCurrentStore(true));
 
-        return $shopThemeTransfer && $shopThemeTransfer->getShopThemeData() ? $shopThemeTransfer->getShopThemeData() : new ShopThemeDataTransfer();
+        return $shopThemeTransfer && $shopThemeTransfer->getShopThemeData() ? $shopThemeTransfer->getShopThemeData()->toArray(true, true) : [];
     }
     /**
      * @return callable

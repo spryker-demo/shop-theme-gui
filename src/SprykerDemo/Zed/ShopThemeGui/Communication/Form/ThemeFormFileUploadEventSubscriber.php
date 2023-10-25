@@ -42,16 +42,16 @@ class ThemeFormFileUploadEventSubscriber implements EventSubscriberInterface
             return;
         }
 
-        if ($formData[ThemeForm::LOGO_UPLOADED_FILE] instanceof UploadedFile && !isset($formData[ShopThemeDataTransfer::DELETE_LOGO])) {
-            $shopThemeTransfer->getShopThemeData()->setLogoFile($this->mapUploadedFileToFileTransfer($formData[ThemeForm::LOGO_UPLOADED_FILE]));
+        if ($formData[ShopThemeForm::LOGO_UPLOADED_FILE] instanceof UploadedFile && !isset($formData[ShopThemeDataTransfer::DELETE_LOGO])) {
+            $shopThemeTransfer->getShopThemeData()->setLogoFile($this->mapUploadedFileToFileTransfer($formData[ShopThemeForm::LOGO_UPLOADED_FILE]));
         }
 
-        if ($formData[ThemeForm::MP_LOGO_UPLOADED_FILE] instanceof UploadedFile && !isset($formData[ShopThemeDataTransfer::DELETE_MP_LOGO])) {
-            $shopThemeTransfer->getShopThemeData()->setMpLogoFile($this->mapUploadedFileToFileTransfer($formData[ThemeForm::MP_LOGO_UPLOADED_FILE]));
+        if ($formData[ShopThemeForm::MP_LOGO_UPLOADED_FILE] instanceof UploadedFile && !isset($formData[ShopThemeDataTransfer::DELETE_MP_LOGO])) {
+            $shopThemeTransfer->getShopThemeData()->setMpLogoFile($this->mapUploadedFileToFileTransfer($formData[ShopThemeForm::MP_LOGO_UPLOADED_FILE]));
         }
 
-        if ($formData[ThemeForm::BACKOFFICE_LOGO_UPLOADED_FILE] instanceof UploadedFile && !isset($formData[ShopThemeDataTransfer::DELETE_BACKOFFICE_LOGO])) {
-            $shopThemeTransfer->getShopThemeData()->setBackofficeLogoFile($this->mapUploadedFileToFileTransfer($formData[ThemeForm::BACKOFFICE_LOGO_UPLOADED_FILE]));
+        if ($formData[ShopThemeForm::BACKOFFICE_LOGO_UPLOADED_FILE] instanceof UploadedFile && !isset($formData[ShopThemeDataTransfer::DELETE_BACKOFFICE_LOGO])) {
+            $shopThemeTransfer->getShopThemeData()->setBackofficeLogoFile($this->mapUploadedFileToFileTransfer($formData[ShopThemeForm::BACKOFFICE_LOGO_UPLOADED_FILE]));
         }
     }
 

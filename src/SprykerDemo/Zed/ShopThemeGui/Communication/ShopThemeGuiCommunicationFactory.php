@@ -19,7 +19,7 @@ use SprykerDemo\Zed\ShopThemeGui\Communication\Form\Constraint\UniqueShopThemeNa
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\Constraint\ValidStoreRelationConstraint;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\DeactivateThemeForm;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ThemeDeleteConfirmForm;
-use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ThemeForm;
+use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ShopThemeForm;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ThemeFormFileUploadEventSubscriber;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Table\ThemeTable;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Twig\BackofficeLogoTwigFunctionProvider;
@@ -91,7 +91,7 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
      */
     public function getThemeForm(ShopThemeTransfer $shopThemeTransfer): FormInterface
     {
-        return $this->getFormFactory()->create(ThemeForm::class, $shopThemeTransfer);
+        return $this->getFormFactory()->create(ShopThemeForm::class, $shopThemeTransfer);
     }
 
     /**

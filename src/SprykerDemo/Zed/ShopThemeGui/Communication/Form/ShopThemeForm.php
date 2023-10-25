@@ -7,8 +7,11 @@
 
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Form;
 
+use Generated\Shared\Transfer\ShopThemeBackofficeTransfer;
 use Generated\Shared\Transfer\ShopThemeDataTransfer;
+use Generated\Shared\Transfer\ShopThemeMerchantPortalTransfer;
 use Generated\Shared\Transfer\ShopThemeTransfer;
+use Generated\Shared\Transfer\ShopThemeYvesTransfer;
 use Spryker\Zed\Kernel\Communication\Form\AbstractType;
 use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiConfig;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
@@ -26,7 +29,7 @@ use Symfony\Component\Validator\Constraints\NotBlank;
  * @method \SprykerDemo\Zed\ShopThemeGui\Communication\ShopThemeGuiCommunicationFactory getFactory()
  * @method \SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiConfig getConfig()
  */
-class ThemeForm extends AbstractType
+class ShopThemeForm extends AbstractType
 {
     /**
      * @var string
@@ -71,8 +74,15 @@ class ThemeForm extends AbstractType
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-            $this
-                ->addHeaderTopBackgroundColorField($builder)
+            $this->addThemeNameField($builder)
+                ->addStoreRelationForm($builder)
+                ->addThemeYvesForm($builder)
+                ->addThemeBackofficeForm($builder)
+                ->addThemeMerchantPortalForm($builder)
+                ->addLogoUploadField($builder, $options)
+                ->addBackofficeLogoUploadField($builder, $options)
+                ->addMPLogoUploadField($builder, $options)
+                /*->addHeaderTopBackgroundColorField($builder)
                 ->addHeaderTopTextColorField($builder)
                 ->addHeaderTopIconColorField($builder)
                 ->addHeaderMainBackgroundColorField($builder)
@@ -105,9 +115,54 @@ class ThemeForm extends AbstractType
                 ->addMerchantPortalThemeLightColorField($builder)
                 ->addLogoUploadField($builder, $options)
                 ->addBackofficeLogoUploadField($builder, $options)
-                ->addMPLogoUploadField($builder, $options);
+                ->addMPLogoUploadField($builder, $options)*/;
 
         $builder->addEventSubscriber($this->getFactory()->createThemeFormFileUploadEventSubscriber());
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addThemeYvesForm(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::SHOP_THEME_YVES, ShopThemeYvesColorForm::class, [
+            'data_class' => ShopThemeYvesTransfer::class,
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA  . '.' . ShopThemeDataTransfer::SHOP_THEME_YVES,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addThemeBackofficeForm(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::SHOP_THEME_BACKOFFICE, ShopThemeBackofficeColorForm::class, [
+            'data_class' => ShopThemeBackofficeTransfer::class,
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA  . '.' . ShopThemeDataTransfer::SHOP_THEME_BACKOFFICE,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addThemeMerchantPortalForm(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::SHOP_THEME_MERCHANT_PORTAL, ShopThemeMerchantPortalColorForm::class, [
+            'data_class' => ShopThemeMerchantPortalTransfer::class,
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA  . '.' . ShopThemeDataTransfer::SHOP_THEME_MERCHANT_PORTAL,
+        ]);
+
+        return $this;
     }
 
     /**

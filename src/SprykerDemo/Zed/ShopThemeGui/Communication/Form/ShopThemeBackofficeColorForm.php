@@ -1,0 +1,56 @@
+<?php
+
+namespace SprykerDemo\Zed\ShopThemeGui\Communication\Form;
+
+use Generated\Shared\Transfer\ShopThemeBackofficeTransfer;
+use Spryker\Zed\Kernel\Communication\Form\AbstractType;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+
+class ShopThemeBackofficeColorForm extends AbstractType
+{
+    protected const COLOR_FIELDS = [
+        ShopThemeBackofficeTransfer::BACKOFFICE_THEME_COLOR => 'Backoffice Theme Color',
+    ];
+
+    /**
+     * @param \Symfony\Component\OptionsResolver\OptionsResolver $resolver
+     *
+     * @return void
+     */
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => ShopThemeBackofficeTransfer::class,
+            'allow_extra_fields' => true,
+        ]);
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     * @param array<string> $options
+     *
+     * @return void
+     */
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        foreach (static::COLOR_FIELDS as $field => $label) {
+            $this->addColorField($builder, $field, $label);
+        }
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addColorField(FormBuilderInterface $builder, string $field, string $label)
+    {
+        $builder->add($field, ShopThemeColorForm::class, [
+            'required' => false,
+            'label' => $label
+        ]);
+
+        return $this;
+    }
+}

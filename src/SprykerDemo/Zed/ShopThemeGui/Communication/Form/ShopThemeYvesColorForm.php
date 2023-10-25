@@ -1,0 +1,110 @@
+<?php
+
+namespace SprykerDemo\Zed\ShopThemeGui\Communication\Form;
+
+use Generated\Shared\Transfer\ShopThemeYvesTransfer;
+use Spryker\Zed\Kernel\Communication\Form\AbstractType;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+
+class ShopThemeYvesColorForm extends AbstractType
+{
+    protected const KEY_LABEL = 'label';
+
+    protected const KEY_BLOCK_PREFIX = 'block_prefix';
+
+    protected const HEADER_COLOR_FIELDS = [
+        ShopThemeYvesTransfer::HEADER_TOP_BACKGROUND_COLOR => 'Header Top Background Color',
+        ShopThemeYvesTransfer::HEADER_TOP_TEXT_COLOR => 'Header Top Text Color',
+        ShopThemeYvesTransfer::HEADER_TOP_ICON_COLOR => 'Header Top Icon Color',
+        ShopThemeYvesTransfer::HEADER_MAIN_BACKGROUND_COLOR => 'Header Main Background Color',
+        ShopThemeYvesTransfer::HEADER_MAIN_TEXT_COLOR => 'Header Main Text Color',
+        ShopThemeYvesTransfer::HEADER_MAIN_ICON_COLOR => 'Header Main Icon Color',
+        ShopThemeYvesTransfer::HEADER_BOTTOM_BACKGROUND_COLOR => 'Header Bottom Background Color',
+        ShopThemeYvesTransfer::HEADER_BOTTOM_TEXT_COLOR => 'Header Bottom Text Color',
+        ShopThemeYvesTransfer::HEADER_BOTTOM_ICON_COLOR => 'Header Bottom Icon Color',
+    ];
+
+    protected const FOOTER_COLOR_FIELDS = [
+        ShopThemeYvesTransfer::FOOTER_NEWSLETTER_SECTION_BACKGROUND_COLOR => 'Footer Newsletter Section Background Color',
+        ShopThemeYvesTransfer::FOOTER_NEWSLETTER_SECTION_TEXT_COLOR => 'Footer Newsletter Section Text Color',
+        ShopThemeYvesTransfer::FOOTER_LOGO_SECTION_BACKGROUND_COLOR => 'Footer Logo Section Background Color',
+        ShopThemeYvesTransfer::FOOTER_LOGO_SECTION_TEXT_COLOR => 'Footer Logo Section Text Color',
+        ShopThemeYvesTransfer::FOOTER_LOGO_SECTION_ICON_COLOR => 'Footer Logo Section Icon Color',
+        ShopThemeYvesTransfer::FOOTER_NAVIGATION_SECTION_BACKGROUND_COLOR => 'Footer Navigation Section Background Color',
+        ShopThemeYvesTransfer::FOOTER_NAVIGATION_SECTION_TEXT_COLOR => 'Footer Navigation Section Text Color',
+        ShopThemeYvesTransfer::FOOTER_NAVIGATION_SECTION_ICON_COLOR => 'Footer Navigation Section Icon Color',
+        ShopThemeYvesTransfer::FOOTER_COPYRIGHT_SECTION_BACKGROUND_COLOR => 'Footer Copyright Section Background Color',
+        ShopThemeYvesTransfer::FOOTER_COPYRIGHT_SECTION_TEXT_COLOR => 'Footer Copyright Section Text Color',
+        ShopThemeYvesTransfer::FOOTER_COPYRIGHT_SECTION_ICON_COLOR => 'Footer Copyright Section Icon Color',
+
+    ];
+
+    protected const BUTTON_COLOR_FIELDS = [
+        ShopThemeYvesTransfer::PRIMARY_BUTTON_BACKGROUND_COLOR => 'Primary Button Background Color',
+        ShopThemeYvesTransfer::PRIMARY_BUTTON_TEXT_COLOR => 'Primary Button Text Color',
+        ShopThemeYvesTransfer::PRIMARY_BUTTON_ICON_COLOR => 'Primary Button Icon Color',
+
+        ShopThemeYvesTransfer::SECONDARY_BUTTON_BACKGROUND_COLOR => 'Secondary Button Background Color',
+        ShopThemeYvesTransfer::SECONDARY_BUTTON_TEXT_COLOR => 'Secondary Button Text Color',
+        ShopThemeYvesTransfer::SECONDARY_BUTTON_ICON_COLOR => 'Secondary Button Icon Color',
+
+        ShopThemeYvesTransfer::ALTERNATIVE_BUTTON_BACKGROUND_COLOR => 'Alternative Button Background Color',
+        ShopThemeYvesTransfer::ALTERNATIVE_BUTTON_TEXT_COLOR => 'Alternative Button Text Color',
+        ShopThemeYvesTransfer::ALTERNATIVE_BUTTON_ICON_COLOR => 'Alternative Button Icon Color',
+
+        ShopThemeYvesTransfer::SUCCESS_BUTTON_BACKGROUND_COLOR => 'Success Button Background Color',
+        ShopThemeYvesTransfer::SUCCESS_BUTTON_TEXT_COLOR => 'Success Button Text Color',
+        ShopThemeYvesTransfer::SUCCESS_BUTTON_ICON_COLOR => 'Success Button Icon Color',
+    ];
+
+    /**
+     * @param \Symfony\Component\OptionsResolver\OptionsResolver $resolver
+     *
+     * @return void
+     */
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => ShopThemeYvesTransfer::class,
+            'allow_extra_fields' => true,
+        ]);
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     * @param array<string> $options
+     *
+     * @return void
+     */
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        foreach (static::HEADER_COLOR_FIELDS as $field => $label) {
+            $this->addColorField($builder, $field, $label, 'header_colors');
+        }
+
+        foreach (static::FOOTER_COLOR_FIELDS as $field => $label) {
+            $this->addColorField($builder, $field, $label, 'footer_colors');
+        }
+
+        foreach (static::BUTTON_COLOR_FIELDS as $field => $label) {
+            $this->addColorField($builder, $field, $label, 'button_colors');
+        }
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addColorField(FormBuilderInterface $builder, string $field, string $label, string $blockPrefix)
+    {
+        $builder->add($field, ShopThemeColorForm::class, [
+            'block_prefix' => $blockPrefix,
+            'required' => false,
+            'label' => $label
+        ]);
+
+        return $this;
+    }
+}
