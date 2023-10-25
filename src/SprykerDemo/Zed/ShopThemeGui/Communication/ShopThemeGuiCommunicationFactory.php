@@ -27,7 +27,6 @@ use SprykerDemo\Zed\ShopThemeGui\Communication\Twig\GuiThemeTwigFunctionProvider
 use SprykerDemo\Zed\ShopThemeGui\Communication\Twig\MPLogoTwigFunctionProvider;
 use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiDependencyProvider;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
-use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Validator\Constraint;
 use Twig\TwigFunction;
@@ -83,14 +82,6 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
     public function getShopThemeFacade(): ShopThemeFacadeInterface
     {
         return $this->getProvidedDependency(ShopThemeGuiDependencyProvider::FACADE_SHOP_THEME);
-    }
-
-    /**
-     * @return \Symfony\Component\Form\FormFactoryInterface
-     */
-    public function getFormFactory(): FormFactoryInterface
-    {
-        return parent::getFormFactory();
     }
 
     /**

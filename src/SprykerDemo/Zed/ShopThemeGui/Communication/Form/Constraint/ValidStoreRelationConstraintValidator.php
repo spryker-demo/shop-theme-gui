@@ -7,13 +7,20 @@
 
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Form\Constraint;
 
+use Generated\Shared\Transfer\ShopThemeCriteriaTransfer;
 use Generated\Shared\Transfer\StoreRelationTransfer;
-use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiConfig;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 
 class ValidStoreRelationConstraintValidator extends ConstraintValidator
 {
+    /**
+     * @uses \Orm\Zed\ShopTheme\Persistence\Map\SpyShopThemeTableMap::COL_STATUS_ACTIVE
+     *
+     * @var string
+     */
+    protected const STATUS_ACTIVE = 'active';
+
     /**
      * @param mixed $value
      * @param \Symfony\Component\Validator\Constraint $constraint
@@ -36,17 +43,22 @@ class ValidStoreRelationConstraintValidator extends ConstraintValidator
             return;
         }
 
-        if ($shopThemeTransfer->getStatus() !== ShopThemeGuiConfig::STATUS_ACTIVE) {
+        if ($shopThemeTransfer->getStatus() !== static::STATUS_ACTIVE) {
             return;
         }
 
-        $isStoreRelationValid = $constraint->getShopThemeFacade()
-            ->validateStoreRelationForShopThemeByShopThemeId($shopThemeId, $value);
+        $isActiveShopThemeExists = $constraint->getShopThemeFacade()->shopThemeExists(
+            (new ShopThemeCriteriaTransfer())->setStatus(static::STATUS_ACTIVE)
+                ->setExcludedShopThemeIds([$shopThemeId])
+                ->setStoreIds($value->getIdStores()),
+        );
 
-        if (!$isStoreRelationValid) {
-            $this->context->buildViolation($constraint->getMessage())
-                ->atPath('id_stores')
-                ->addViolation();
+        if (!$isActiveShopThemeExists) {
+            return;
         }
+
+        $this->context->buildViolation($constraint->getMessage())
+            ->atPath('id_stores')
+            ->addViolation();
     }
 }

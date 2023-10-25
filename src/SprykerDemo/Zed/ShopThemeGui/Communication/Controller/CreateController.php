@@ -10,7 +10,6 @@ namespace SprykerDemo\Zed\ShopThemeGui\Communication\Controller;
 use Generated\Shared\Transfer\ShopThemeDataTransfer;
 use Generated\Shared\Transfer\ShopThemeTransfer;
 use Spryker\Zed\Kernel\Communication\Controller\AbstractController;
-use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiConfig;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
@@ -45,7 +44,7 @@ class CreateController extends AbstractController
             if ($shopThemeResponseTransfer->getIsSuccess()) {
                 $this->addSuccessMessage(static::SHOP_THEME_CREATE_SUCCESS_MESSAGE);
 
-                return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
+                return $this->redirectResponse(RoutingConstants::THEME_LIST_URL);
             }
 
             $this->addErrorMessage($shopThemeResponseTransfer->getErrorMessage() ?? static::SHOP_THEME_CREATE_ERROR_MESSAGE);

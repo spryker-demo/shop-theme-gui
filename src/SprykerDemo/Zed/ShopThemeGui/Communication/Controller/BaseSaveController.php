@@ -7,17 +7,15 @@
 
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Controller;
 
-use Generated\Shared\Transfer\ShopThemeCriteriaTransfer;
 use Generated\Shared\Transfer\ShopThemeTransfer;
 use Spryker\Zed\Kernel\Communication\Controller\AbstractController;
-use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiConfig;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
  * @method \SprykerDemo\Zed\ShopThemeGui\Communication\ShopThemeGuiCommunicationFactory getFactory()
  */
-class BaseSaveController extends AbstractController
+abstract class BaseSaveController extends AbstractController
 {
     /**
      * @var string
@@ -50,14 +48,13 @@ class BaseSaveController extends AbstractController
 
         $shopThemeTransfer = $this->findShopThemeTransfer($idShopTheme);
 
-        if (!$shopThemeTransfer) {
+        if ($shopThemeTransfer === null) {
             $this->addErrorMessage(static::SHOP_THEME_NOT_FOUND_MESSAGE, ['%s' => $idShopTheme]);
 
-            return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
+            return $this->redirectResponse(RoutingConstants::THEME_LIST_URL);
         }
 
-        $form = $this
-            ->getFactory()
+        $form = $this->getFactory()
             ->getThemeForm($shopThemeTransfer)
             ->handleRequest($request);
 
@@ -69,7 +66,7 @@ class BaseSaveController extends AbstractController
             if ($shopThemeResponseTransfer->getIsSuccess()) {
                 $this->addSuccessMessage(static::SHOP_THEME_SAVED_SUCCESS_MESSAGE);
 
-                return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
+                return $this->redirectResponse(RoutingConstants::THEME_LIST_URL);
             }
 
             $this->addErrorMessage($shopThemeResponseTransfer->getErrorMessage() ?? static::SHOP_THEME_SAVE_ERROR_MESSAGE);
@@ -85,12 +82,5 @@ class BaseSaveController extends AbstractController
      *
      * @return \Generated\Shared\Transfer\ShopThemeTransfer|null
      */
-    protected function findShopThemeTransfer(int $idShopTheme): ?ShopThemeTransfer
-    {
-        return $this->getFactory()->getShopThemeFacade()->findShopTheme(
-            (new ShopThemeCriteriaTransfer())
-                ->setIdShopTheme($idShopTheme)
-                ->setWithStoreRelations(true),
-        );
-    }
+    abstract protected function findShopThemeTransfer(int $idShopTheme): ?ShopThemeTransfer;
 }

@@ -7,7 +7,8 @@
 
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Controller;
 
-use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiConfig;
+use Generated\Shared\Transfer\ShopThemeCriteriaTransfer;
+use Generated\Shared\Transfer\ShopThemeTransfer;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -45,7 +46,7 @@ class EditController extends BaseSaveController
         if (!$form->isSubmitted() || !$form->isValid()) {
             $this->addErrorMessage('CSRF token is not valid.');
 
-            return $this->redirectResponseExternal(ShopThemeGuiConfig::THEME_LIST_URL);
+            return $this->redirectResponseExternal(RoutingConstants::THEME_LIST_URL);
         }
 
         $activateShopThemeActionResponseTransfer = $this->getFactory()->getShopThemeFacade()->activateThemeById($idShopTheme);
@@ -53,12 +54,12 @@ class EditController extends BaseSaveController
         if (!$activateShopThemeActionResponseTransfer->getIsSuccess()) {
             $this->addErrorMessage($activateShopThemeActionResponseTransfer->getErrorMessage() ?? static::DEFAULT_ERROR_MESSAGE);
 
-            return $this->redirectResponseExternal(ShopThemeGuiConfig::THEME_LIST_URL);
+            return $this->redirectResponseExternal(RoutingConstants::THEME_LIST_URL);
         }
 
         $this->addSuccessMessage(static::MESSAGE_PAGE_ACTIVATION_SUCCESS);
 
-        return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
+        return $this->redirectResponse(RoutingConstants::THEME_LIST_URL);
     }
 
     /**
@@ -66,6 +67,7 @@ class EditController extends BaseSaveController
      *
      * @return \Symfony\Component\HttpFoundation\RedirectResponse|array
      */
+
     /**
      * @param \Symfony\Component\HttpFoundation\Request $request
      *
@@ -80,13 +82,27 @@ class EditController extends BaseSaveController
         if (!$form->isSubmitted() || !$form->isValid()) {
             $this->addErrorMessage('CSRF token is not valid.');
 
-            return $this->redirectResponseExternal(ShopThemeGuiConfig::THEME_LIST_URL);
+            return $this->redirectResponseExternal(RoutingConstants::THEME_LIST_URL);
         }
 
         $this->getFactory()->getShopThemeFacade()->deactivateThemeById($idShopTheme);
 
         $this->addSuccessMessage(static::MESSAGE_PAGE_DEACTIVATION_SUCCESS);
 
-        return $this->redirectResponse(ShopThemeGuiConfig::THEME_LIST_URL);
+        return $this->redirectResponse(RoutingConstants::THEME_LIST_URL);
+    }
+
+    /**
+     * @param int $idShopTheme
+     *
+     * @return \Generated\Shared\Transfer\ShopThemeTransfer|null
+     */
+    protected function findShopThemeTransfer(int $idShopTheme): ?ShopThemeTransfer
+    {
+        return $this->getFactory()->getShopThemeFacade()->findShopTheme(
+            (new ShopThemeCriteriaTransfer())
+                ->setIdShopTheme($idShopTheme)
+                ->setWithStoreRelations(true),
+        );
     }
 }
