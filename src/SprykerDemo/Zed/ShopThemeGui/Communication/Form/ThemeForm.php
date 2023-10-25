@@ -81,23 +81,20 @@ class ThemeForm extends AbstractType
                 ->addHeaderBottomBackgroundColorField($builder)
                 ->addHeaderBottomTextColorField($builder)
                 ->addHeaderBottomIconColorField($builder)
-//                ->addFooterNewsletterSectionBackgroundColorField($builder)
-//                ->addFooterNewsletterSectionTextColorField($builder)
-//                ->addFooterNewsletterSectionIconColorField($builder)
-//                ->addFooterLogoSectionBackgroundColorField($builder)
-//                ->addFooterLogoSectionTextColorField($builder)
-//                ->addFooterLogoSectionIconColorField($builder)
-//                ->addFooterNavigationSectionBackgroundColorField($builder)
-//                ->addFooterNavigationSectionTextColorField($builder)
-//                ->addFooterNavigationSectionIconColorField($builder)
-//                ->addFooterCopyrightSectionBackgroundColorField($builder)
-//                ->addFooterCopyrightSectionTextColorField($builder)
-//                ->addFooterCopyrightSectionIconColorField($builder)
+                ->addFooterNewsletterSectionBackgroundColorField($builder)
+                ->addFooterNewsletterSectionTextColorField($builder)
+                ->addFooterNewsletterSectionIconColorField($builder)
+                ->addFooterLogoSectionBackgroundColorField($builder)
+                ->addFooterLogoSectionTextColorField($builder)
+                ->addFooterLogoSectionIconColorField($builder)
+                ->addFooterNavigationSectionBackgroundColorField($builder)
+                ->addFooterNavigationSectionTextColorField($builder)
+                ->addFooterNavigationSectionIconColorField($builder)
+                ->addFooterCopyrightSectionBackgroundColorField($builder)
+                ->addFooterCopyrightSectionTextColorField($builder)
+                ->addFooterCopyrightSectionIconColorField($builder)
                 ->addThemeNameField($builder)
                 ->addStoreRelationForm($builder)
-                ->addFooterColorField($builder)
-                ->addFooterBottomlineBackgroundField($builder)
-                ->addFooterBottomlineTextColorField($builder)
                 ->addButtonPrimaryColorField($builder)
                 ->addButtonSecondaryColorField($builder)
                 ->addBackofficeThemeColorField($builder)
@@ -149,26 +146,6 @@ class ThemeForm extends AbstractType
                 ],
             ],
         );
-
-        return $this;
-    }
-
-    /**
-     * @param \Symfony\Component\Form\FormBuilderInterface $builder
-     *
-     * @return $this
-     */
-    protected function addHeaderColorField(FormBuilderInterface $builder)
-    {
-        $builder->add(ShopThemeDataTransfer::HEADER_COLOR_ENABLED, CheckboxType::class, [
-            'label' => 'Active',
-            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_COLOR_ENABLED,
-            'required' => false,
-        ]);
-        $builder->add(ShopThemeDataTransfer::HEADER_COLOR, ColorType::class, [
-            'label' => 'Header background color',
-            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_COLOR,
-        ]);
 
         return $this;
     }
@@ -358,16 +335,16 @@ class ThemeForm extends AbstractType
      *
      * @return $this
      */
-    protected function addHeaderTopbarColorField(FormBuilderInterface $builder)
+    protected function addFooterNewsletterSectionBackgroundColorField(FormBuilderInterface $builder)
     {
-        $builder->add(ShopThemeDataTransfer::HEADER_TOPBAR_COLOR_ENABLED, CheckboxType::class, [
+        $builder->add(ShopThemeDataTransfer::FOOTER_NEWSLETTER_SECTION_BACKGROUND_COLOR_ENABLED, CheckboxType::class, [
             'label' => 'Active',
-            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_TOPBAR_COLOR_ENABLED,
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_NEWSLETTER_SECTION_BACKGROUND_COLOR_ENABLED,
             'required' => false,
         ]);
-        $builder->add(ShopThemeDataTransfer::HEADER_TOPBAR_COLOR, ColorType::class, [
-            'label' => 'Header topbar background color',
-            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_TOPBAR_COLOR,
+        $builder->add(ShopThemeDataTransfer::FOOTER_NEWSLETTER_SECTION_BACKGROUND_COLOR, ColorType::class, [
+            'label' => 'Footer newsletter section background color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_NEWSLETTER_SECTION_BACKGROUND_COLOR,
         ]);
 
         return $this;
@@ -378,16 +355,16 @@ class ThemeForm extends AbstractType
      *
      * @return $this
      */
-    protected function addHeaderNavigationBackgroundField(FormBuilderInterface $builder)
+    protected function addFooterNewsletterSectionTextColorField(FormBuilderInterface $builder)
     {
-        $builder->add(ShopThemeDataTransfer::HEADER_NAVIGATION_BACKGROUND_ENABLED, CheckboxType::class, [
+        $builder->add(ShopThemeDataTransfer::FOOTER_NEWSLETTER_SECTION_TEXT_COLOR_ENABLED, CheckboxType::class, [
             'label' => 'Active',
-            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_NAVIGATION_BACKGROUND_ENABLED,
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_NEWSLETTER_SECTION_TEXT_COLOR_ENABLED,
             'required' => false,
         ]);
-        $builder->add(ShopThemeDataTransfer::HEADER_NAVIGATION_BACKGROUND, ColorType::class, [
-            'label' => 'Header navigation background color',
-            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_NAVIGATION_BACKGROUND,
+        $builder->add(ShopThemeDataTransfer::FOOTER_NEWSLETTER_SECTION_TEXT_COLOR, ColorType::class, [
+            'label' => 'Footer newsletter section text color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_NEWSLETTER_SECTION_TEXT_COLOR,
         ]);
 
         return $this;
@@ -398,20 +375,209 @@ class ThemeForm extends AbstractType
      *
      * @return $this
      */
-    protected function addHeaderNavigationTextColorField(FormBuilderInterface $builder)
+    protected function addFooterNewsletterSectionIconColorField(FormBuilderInterface $builder)
     {
-        $builder->add(ShopThemeDataTransfer::HEADER_NAVIGATION_TEXT_COLOR_ENABLED, CheckboxType::class, [
+        $builder->add(ShopThemeDataTransfer::FOOTER_NEWSLETTER_SECTION_ICON_COLOR_ENABLED, CheckboxType::class, [
             'label' => 'Active',
-            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_NAVIGATION_TEXT_COLOR_ENABLED,
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_NEWSLETTER_SECTION_ICON_COLOR_ENABLED,
             'required' => false,
         ]);
-        $builder->add(ShopThemeDataTransfer::HEADER_NAVIGATION_TEXT_COLOR, ColorType::class, [
-            'label' => 'Header navigation text color',
-            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::HEADER_NAVIGATION_TEXT_COLOR,
+        $builder->add(ShopThemeDataTransfer::FOOTER_NEWSLETTER_SECTION_ICON_COLOR, ColorType::class, [
+            'label' => 'Footer newsletter section icon color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_NEWSLETTER_SECTION_ICON_COLOR,
         ]);
 
         return $this;
     }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addFooterLogoSectionBackgroundColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::FOOTER_LOGO_SECTION_BACKGROUND_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_LOGO_SECTION_BACKGROUND_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::FOOTER_LOGO_SECTION_BACKGROUND_COLOR, ColorType::class, [
+            'label' => 'Footer logo section background color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_LOGO_SECTION_BACKGROUND_COLOR,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addFooterLogoSectionTextColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::FOOTER_LOGO_SECTION_TEXT_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_LOGO_SECTION_TEXT_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::FOOTER_LOGO_SECTION_TEXT_COLOR, ColorType::class, [
+            'label' => 'Footer logo section text color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_LOGO_SECTION_TEXT_COLOR,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addFooterLogoSectionIconColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::FOOTER_LOGO_SECTION_ICON_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_LOGO_SECTION_ICON_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::FOOTER_LOGO_SECTION_ICON_COLOR, ColorType::class, [
+            'label' => 'Footer logo section icon color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_LOGO_SECTION_ICON_COLOR,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addFooterNavigationSectionBackgroundColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::FOOTER_NAVIGATION_SECTION_BACKGROUND_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_NAVIGATION_SECTION_BACKGROUND_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::FOOTER_NAVIGATION_SECTION_BACKGROUND_COLOR, ColorType::class, [
+            'label' => 'Footer navigation section background color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_NAVIGATION_SECTION_BACKGROUND_COLOR,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addFooterNavigationSectionTextColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::FOOTER_NAVIGATION_SECTION_TEXT_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_NAVIGATION_SECTION_TEXT_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::FOOTER_NAVIGATION_SECTION_TEXT_COLOR, ColorType::class, [
+            'label' => 'Footer navigation section text color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_NAVIGATION_SECTION_TEXT_COLOR,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addFooterNavigationSectionIconColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::FOOTER_NAVIGATION_SECTION_ICON_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_NAVIGATION_SECTION_ICON_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::FOOTER_NAVIGATION_SECTION_ICON_COLOR, ColorType::class, [
+            'label' => 'Footer navigation section icon color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_NAVIGATION_SECTION_ICON_COLOR,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addFooterCopyrightSectionBackgroundColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::FOOTER_COPYRIGHT_SECTION_BACKGROUND_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_COPYRIGHT_SECTION_BACKGROUND_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::FOOTER_COPYRIGHT_SECTION_BACKGROUND_COLOR, ColorType::class, [
+            'label' => 'Footer copyright section background color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_COPYRIGHT_SECTION_BACKGROUND_COLOR,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addFooterCopyrightSectionTextColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::FOOTER_COPYRIGHT_SECTION_TEXT_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_COPYRIGHT_SECTION_TEXT_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::FOOTER_COPYRIGHT_SECTION_TEXT_COLOR, ColorType::class, [
+            'label' => 'Footer copyright section text color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_COPYRIGHT_SECTION_TEXT_COLOR,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addFooterCopyrightSectionIconColorField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeDataTransfer::FOOTER_COPYRIGHT_SECTION_ICON_COLOR_ENABLED, CheckboxType::class, [
+            'label' => 'Active',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_COPYRIGHT_SECTION_ICON_COLOR_ENABLED,
+            'required' => false,
+        ]);
+        $builder->add(ShopThemeDataTransfer::FOOTER_COPYRIGHT_SECTION_ICON_COLOR, ColorType::class, [
+            'label' => 'Footer copyright section icon color',
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::FOOTER_COPYRIGHT_SECTION_ICON_COLOR,
+        ]);
+
+        return $this;
+    }
+
+
+
+
+
+
+
+
+
 
     /**
      * @param \Symfony\Component\Form\FormBuilderInterface $builder
