@@ -39,7 +39,7 @@ class GuiThemeTwigFunctionProvider extends TwigFunctionProvider
     }
 
     /**
-     * @return \Generated\Shared\Transfer\ShopThemeDataTransfer
+     * @return array<string, mixed>
      */
     public function getShopThemeData(): array
     {
