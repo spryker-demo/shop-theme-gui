@@ -1,37 +1,33 @@
 <?php
 
+/**
+ * Copyright © 2016-present Spryker Systems GmbH. All rights reserved.
+ * Use of this software requires acceptance of the Evaluation License Agreement. See LICENSE file.
+ */
+
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Twig;
 
-use Generated\Shared\Transfer\ShopThemeDataTransfer;
 use Spryker\Shared\Twig\TwigFunctionProvider;
-use Spryker\Zed\Store\Business\StoreFacadeInterface;
-use SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface;
+use SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeDataReaderInterface;
 
 class GuiThemeTwigFunctionProvider extends TwigFunctionProvider
 {
     /**
-     * @var \SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface
-     */
-    protected ShopThemeFacadeInterface $shopThemeFacade;
-
-    /**
-     * @var \Spryker\Zed\Store\Business\StoreFacadeInterface
-     */
-    protected StoreFacadeInterface $storeFacade;
-
-    /**
      * @var string
      */
-    public const FUNCTION_NAME = 'guiTheme';
+    protected const FUNCTION_NAME = 'guiTheme';
 
     /**
-     * @param \SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface $shopThemeFacade
-     * @param \Spryker\Zed\Store\Business\StoreFacadeInterface $storeFacade
+     * @var \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeDataReaderInterface
      */
-    public function __construct(ShopThemeFacadeInterface $shopThemeFacade, StoreFacadeInterface $storeFacade)
+    protected ActiveShopThemeDataReaderInterface $activeShopThemeDataReader;
+
+    /**
+     * @param \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeDataReaderInterface $activeShopThemeDataReader
+     */
+    public function __construct(ActiveShopThemeDataReaderInterface $activeShopThemeDataReader)
     {
-        $this->shopThemeFacade = $shopThemeFacade;
-        $this->storeFacade = $storeFacade;
+        $this->activeShopThemeDataReader = $activeShopThemeDataReader;
     }
 
     /**
@@ -43,17 +39,13 @@ class GuiThemeTwigFunctionProvider extends TwigFunctionProvider
     }
 
     /**
-     * @param \Twig\Environment $environment
-     * @param string $class
-     *
-     * @return ShopThemeDataTransfer
+     * @return \Generated\Shared\Transfer\ShopThemeDataTransfer
      */
     public function getShopThemeData(): array
     {
-        $shopThemeTransfer = $this->shopThemeFacade->findActiveTheme($this->storeFacade->getCurrentStore(true));
-
-        return $shopThemeTransfer && $shopThemeTransfer->getShopThemeData() ? $shopThemeTransfer->getShopThemeData()->toArray(true, true) : [];
+        return $this->activeShopThemeDataReader->getShopThemeData()->toArray(true, true);
     }
+
     /**
      * @return callable
      */

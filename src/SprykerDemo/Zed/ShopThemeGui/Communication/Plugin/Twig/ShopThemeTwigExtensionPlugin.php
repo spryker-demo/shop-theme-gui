@@ -12,7 +12,7 @@ use Spryker\Zed\Twig\Communication\Plugin\AbstractTwigExtensionPlugin;
 /**
  * @method \SprykerDemo\Zed\ShopThemeGui\Communication\ShopThemeGuiCommunicationFactory getFactory()
  */
-class BackofficeLogoTwigExtensionPlugin extends AbstractTwigExtensionPlugin
+class ShopThemeTwigExtensionPlugin extends AbstractTwigExtensionPlugin
 {
     /**
      * {@inheritDoc}
@@ -24,6 +24,7 @@ class BackofficeLogoTwigExtensionPlugin extends AbstractTwigExtensionPlugin
     public function getFunctions(): array
     {
         return [
+            $this->getFactory()->createMPLogoTwigFunction(),
             $this->getFactory()->createBackofficeLogoTwigFunction(),
             $this->getFactory()->createGuiThemeFunction(),
         ];

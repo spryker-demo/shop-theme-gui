@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * Copyright © 2016-present Spryker Systems GmbH. All rights reserved.
+ * Use of this software requires acceptance of the Evaluation License Agreement. See LICENSE file.
+ */
+
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Form;
 
 use Generated\Shared\Transfer\ShopThemeBackofficeTransfer;
@@ -9,6 +14,9 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class ShopThemeBackofficeColorForm extends AbstractType
 {
+    /**
+     * @var array
+     */
     protected const COLOR_FIELDS = [
         ShopThemeBackofficeTransfer::BACKOFFICE_THEME_COLOR => 'Backoffice Theme Color',
     ];
@@ -41,6 +49,8 @@ class ShopThemeBackofficeColorForm extends AbstractType
 
     /**
      * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     * @param string $field
+     * @param string $label
      *
      * @return $this
      */
@@ -48,7 +58,7 @@ class ShopThemeBackofficeColorForm extends AbstractType
     {
         $builder->add($field, ShopThemeColorForm::class, [
             'required' => false,
-            'label' => $label
+            'label' => $label,
         ]);
 
         return $this;

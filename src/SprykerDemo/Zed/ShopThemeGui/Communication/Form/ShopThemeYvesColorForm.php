@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * Copyright © 2016-present Spryker Systems GmbH. All rights reserved.
+ * Use of this software requires acceptance of the Evaluation License Agreement. See LICENSE file.
+ */
+
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Form;
 
 use Generated\Shared\Transfer\ShopThemeYvesTransfer;
@@ -9,10 +14,19 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class ShopThemeYvesColorForm extends AbstractType
 {
+    /**
+     * @var string
+     */
     protected const KEY_LABEL = 'label';
 
+    /**
+     * @var string
+     */
     protected const KEY_BLOCK_PREFIX = 'block_prefix';
 
+    /**
+     * @var array
+     */
     protected const HEADER_COLOR_FIELDS = [
         ShopThemeYvesTransfer::HEADER_TOP_BACKGROUND_COLOR => 'Header Top Background Color',
         ShopThemeYvesTransfer::HEADER_TOP_TEXT_COLOR => 'Header Top Text Color',
@@ -25,6 +39,9 @@ class ShopThemeYvesColorForm extends AbstractType
         ShopThemeYvesTransfer::HEADER_BOTTOM_ICON_COLOR => 'Header Bottom Icon Color',
     ];
 
+    /**
+     * @var array
+     */
     protected const FOOTER_COLOR_FIELDS = [
         ShopThemeYvesTransfer::FOOTER_NEWSLETTER_SECTION_BACKGROUND_COLOR => 'Footer Newsletter Section Background Color',
         ShopThemeYvesTransfer::FOOTER_NEWSLETTER_SECTION_TEXT_COLOR => 'Footer Newsletter Section Text Color',
@@ -40,6 +57,9 @@ class ShopThemeYvesColorForm extends AbstractType
 
     ];
 
+    /**
+     * @var array
+     */
     protected const BUTTON_COLOR_FIELDS = [
         ShopThemeYvesTransfer::PRIMARY_BUTTON_BACKGROUND_COLOR => 'Primary Button Background Color',
         ShopThemeYvesTransfer::PRIMARY_BUTTON_TEXT_COLOR => 'Primary Button Text Color',
@@ -94,6 +114,9 @@ class ShopThemeYvesColorForm extends AbstractType
 
     /**
      * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     * @param string $field
+     * @param string $label
+     * @param string $blockPrefix
      *
      * @return $this
      */
@@ -102,7 +125,7 @@ class ShopThemeYvesColorForm extends AbstractType
         $builder->add($field, ShopThemeColorForm::class, [
             'block_prefix' => $blockPrefix,
             'required' => false,
-            'label' => $label
+            'label' => $label,
         ]);
 
         return $this;

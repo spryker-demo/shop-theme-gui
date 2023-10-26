@@ -1,6 +1,12 @@
 <?php
 
+/**
+ * Copyright © 2016-present Spryker Systems GmbH. All rights reserved.
+ * Use of this software requires acceptance of the Evaluation License Agreement. See LICENSE file.
+ */
+
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Form;
+
 use Generated\Shared\Transfer\ShopThemeColorTransfer;
 use Spryker\Zed\Kernel\Communication\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
@@ -33,7 +39,6 @@ class ShopThemeColorForm extends AbstractType
     {
         $this->addColorField($builder);
     }
-
 
     /**
      * @param \Symfony\Component\Form\FormBuilderInterface $builder

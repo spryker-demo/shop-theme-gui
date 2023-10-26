@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * Copyright © 2016-present Spryker Systems GmbH. All rights reserved.
+ * Use of this software requires acceptance of the Evaluation License Agreement. See LICENSE file.
+ */
+
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Form;
 
 use Generated\Shared\Transfer\ShopThemeMerchantPortalTransfer;
@@ -9,6 +14,9 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class ShopThemeMerchantPortalColorForm extends AbstractType
 {
+    /**
+     * @var array
+     */
     protected const COLOR_FIELDS = [
         ShopThemeMerchantPortalTransfer::MP_THEME_COLOR => 'Merchant Portal Theme Color',
         ShopThemeMerchantPortalTransfer::MP_THEME_LIGHT_COLOR => 'Merchant Portal Light Theme Color',
@@ -43,6 +51,8 @@ class ShopThemeMerchantPortalColorForm extends AbstractType
 
     /**
      * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     * @param string $field
+     * @param string $label
      *
      * @return $this
      */
@@ -50,7 +60,7 @@ class ShopThemeMerchantPortalColorForm extends AbstractType
     {
         $builder->add($field, ShopThemeColorForm::class, [
             'required' => false,
-            'label' => $label
+            'label' => $label,
         ]);
 
         return $this;

@@ -8,8 +8,7 @@
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Twig;
 
 use Spryker\Shared\Twig\TwigFunctionProvider;
-use Spryker\Zed\Store\Business\StoreFacadeInterface;
-use SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface;
+use SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeDataReaderInterface;
 use Twig\Environment;
 
 class MPLogoTwigFunctionProvider extends TwigFunctionProvider
@@ -17,26 +16,19 @@ class MPLogoTwigFunctionProvider extends TwigFunctionProvider
     /**
      * @var string
      */
-    public const FUNCTION_NAME = 'mpLogo';
+    protected const FUNCTION_NAME = 'mpLogo';
 
     /**
-     * @var \SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface
+     * @var \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeDataReaderInterface
      */
-    protected ShopThemeFacadeInterface $shopThemeFacade;
+    protected ActiveShopThemeDataReaderInterface $activeShopThemeDataReader;
 
     /**
-     * @var \Spryker\Zed\Store\Business\StoreFacadeInterface
+     * @param \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeDataReaderInterface $activeShopThemeDataReader
      */
-    protected StoreFacadeInterface $storeFacade;
-
-    /**
-     * @param \SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface $shopThemeFacade
-     * @param \Spryker\Zed\Store\Business\StoreFacadeInterface $storeFacade
-     */
-    public function __construct(ShopThemeFacadeInterface $shopThemeFacade, StoreFacadeInterface $storeFacade)
+    public function __construct(ActiveShopThemeDataReaderInterface $activeShopThemeDataReader)
     {
-        $this->shopThemeFacade = $shopThemeFacade;
-        $this->storeFacade = $storeFacade;
+        $this->activeShopThemeDataReader = $activeShopThemeDataReader;
     }
 
     /**
@@ -49,11 +41,8 @@ class MPLogoTwigFunctionProvider extends TwigFunctionProvider
         Environment $environment,
         string $class = ''
     ): string {
-        $shopThemeTransfer = $this->shopThemeFacade->findActiveTheme($this->storeFacade->getCurrentStore(true));
-        $mpLogoUrl = $shopThemeTransfer && $shopThemeTransfer->getShopThemeData() ? $shopThemeTransfer->getShopThemeData()->getMpLogoUrl() : null;
-
         return $environment->render('@ShopThemeGui/Partials/mp-logo.twig', [
-            'mpLogoUrl' => $mpLogoUrl,
+            'mpLogoUrl' => $this->activeShopThemeDataReader->getShopThemeData()->getMpLogoUrl(),
             'class' => $class,
         ]);
     }

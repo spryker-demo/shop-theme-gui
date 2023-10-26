@@ -8,8 +8,6 @@
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Controller;
 
 use Generated\Shared\Transfer\ShopThemeTransfer;
-use Generated\Shared\Transfer\TabItemTransfer;
-use Generated\Shared\Transfer\TabsViewTransfer;
 use Spryker\Zed\Kernel\Communication\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -74,28 +72,8 @@ abstract class BaseSaveController extends AbstractController
             $this->addErrorMessage($shopThemeResponseTransfer->getErrorMessage() ?? static::SHOP_THEME_SAVE_ERROR_MESSAGE);
         }
 
-        $tabsViewTransfer = (new TabsViewTransfer())
-            ->setIsNavigable(false)
-            ->setActiveTabName('Yves')
-            ->addTab((new TabItemTransfer())
-                ->setName('Yves')
-                ->setTitle('Yves')
-                ->setTemplate('@ShopThemeGui/Partials/shop-theme-yves-tab.twig')
-            )
-            ->addTab((new TabItemTransfer())
-                ->setName('Backoffice')
-                ->setTitle('Backoffice')
-                ->setTemplate('@ShopThemeGui/Partials/shop-theme-backoffice-tab.twig')
-            )
-            ->addTab((new TabItemTransfer())
-                ->setName('mp')
-                ->setTitle('Merchant Portal')
-                ->setTemplate('@ShopThemeGui/Partials/shop-theme-mp-tab.twig')
-            )
-        ;
-
         return [
-            'tabs' => $tabsViewTransfer,
+            'tabs' => $this->getFactory()->createShopThemeFormTabs()->createView(),
             'form' => $form->createView(),
         ];
     }
