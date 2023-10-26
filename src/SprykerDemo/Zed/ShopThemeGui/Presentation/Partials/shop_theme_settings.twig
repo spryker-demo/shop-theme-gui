@@ -18,18 +18,10 @@
         {{ form_errors(form.storeRelation.id_stores) }}
     </div>
 </fieldset>
+
 {{ tabs(tabs, {
     form: form
 }) }}
-{#<fieldset class="color-fieldset">
-    <legend class="color-legend">Header Colors</legend>
-    {% for field in form.shopThemeYves.children %}
-        {% if "header_colors" in field.vars.block_prefixes %}
-            {{ macros.colorRow(field) }}
-        {% endif%}
-    {% endfor %}
-
-</fieldset>#}
 
 <input type="submit" class="btn btn-primary safe-submit" value="{{ 'Save' | trans }}"/>
 {{ form_end(form) }}

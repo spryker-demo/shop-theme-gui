@@ -13,6 +13,20 @@
     display: block;
 }
 
+.color-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-gap: 20px;
+
+    @media (min-width: 1300px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 1800px) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
 .color-row input[type='color'] {
     width: 30px;
     height: 30px;
