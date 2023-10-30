@@ -15,7 +15,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 class ShopThemeBackofficeColorForm extends AbstractType
 {
     /**
-     * @var array<string,string>
+     * @var array<string, string>
      */
     protected const COLOR_FIELDS = [
         ShopThemeBackofficeTransfer::BACKOFFICE_THEME_COLOR => 'Backoffice Theme Color',

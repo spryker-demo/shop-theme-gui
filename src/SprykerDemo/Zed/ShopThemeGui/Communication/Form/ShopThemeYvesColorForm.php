@@ -25,7 +25,7 @@ class ShopThemeYvesColorForm extends AbstractType
     protected const KEY_BLOCK_PREFIX = 'block_prefix';
 
     /**
-     * @var array<string,string>
+     * @var array<string, string>
      */
     protected const HEADER_COLOR_FIELDS = [
         ShopThemeYvesTransfer::HEADER_TOP_BACKGROUND_COLOR => 'Header Top Background Color',
@@ -40,7 +40,7 @@ class ShopThemeYvesColorForm extends AbstractType
     ];
 
     /**
-     * @var array<string,string>
+     * @var array<string, string>
      */
     protected const FOOTER_COLOR_FIELDS = [
         ShopThemeYvesTransfer::FOOTER_NEWSLETTER_SECTION_BACKGROUND_COLOR => 'Footer Newsletter Section Background Color',
@@ -58,7 +58,7 @@ class ShopThemeYvesColorForm extends AbstractType
     ];
 
     /**
-     * @var array<string,string>
+     * @var array<string, string>
      */
     protected const BUTTON_COLOR_FIELDS = [
         ShopThemeYvesTransfer::PRIMARY_BUTTON_BACKGROUND_COLOR => 'Primary Button Background Color',
