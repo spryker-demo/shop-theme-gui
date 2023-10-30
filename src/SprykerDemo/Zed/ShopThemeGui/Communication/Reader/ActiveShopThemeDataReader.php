@@ -33,7 +33,7 @@ class ActiveShopThemeDataReader implements ActiveShopThemeDataReaderInterface
     protected ShopThemeFacadeInterface $shopThemeFacade;
 
     /**
-     * @var array<\Generated\Shared\Transfer\ShopThemeTransfer>
+     * @var array<\Generated\Shared\Transfer\ShopThemeTransfer|null>
      */
     protected static array $shopThemeTransfers;
 
@@ -65,7 +65,7 @@ class ActiveShopThemeDataReader implements ActiveShopThemeDataReaderInterface
     {
         $storeTransfer = $this->storeFacade->getCurrentStore(true);
 
-        if ($storeTransfer === null || $storeTransfer->getName() === null) {
+        if ($storeTransfer->getName() === null) {
             return null;
         }
 

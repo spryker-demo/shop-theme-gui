@@ -15,7 +15,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 class ShopThemeMerchantPortalColorForm extends AbstractType
 {
     /**
-     * @var array
+     * @var array<string,string>
      */
     protected const COLOR_FIELDS = [
         ShopThemeMerchantPortalTransfer::MP_THEME_COLOR => 'Merchant Portal Theme Color',
