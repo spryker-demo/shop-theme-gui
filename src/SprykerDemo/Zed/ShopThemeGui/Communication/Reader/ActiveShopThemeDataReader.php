@@ -55,7 +55,7 @@ class ActiveShopThemeDataReader implements ActiveShopThemeDataReaderInterface
     {
         $activeShopThemeTransfer = $this->findActiveShopTheme();
 
-        return $activeShopThemeTransfer ? $activeShopThemeTransfer->getShopThemeData() : (new ShopThemeDataTransfer());
+        return $activeShopThemeTransfer && $activeShopThemeTransfer->getShopThemeData() ? $activeShopThemeTransfer->getShopThemeData() : new ShopThemeDataTransfer();
     }
 
     /**
