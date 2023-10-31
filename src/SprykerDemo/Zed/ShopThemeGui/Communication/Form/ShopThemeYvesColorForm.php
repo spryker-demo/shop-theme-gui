@@ -64,18 +64,16 @@ class ShopThemeYvesColorForm extends AbstractType
         ShopThemeYvesTransfer::PRIMARY_BUTTON_BACKGROUND_COLOR => 'Primary Button Background Color',
         ShopThemeYvesTransfer::PRIMARY_BUTTON_TEXT_COLOR => 'Primary Button Text Color',
         ShopThemeYvesTransfer::PRIMARY_BUTTON_ICON_COLOR => 'Primary Button Icon Color',
-
-        ShopThemeYvesTransfer::SECONDARY_BUTTON_BACKGROUND_COLOR => 'Secondary Button Background Color',
-        ShopThemeYvesTransfer::SECONDARY_BUTTON_TEXT_COLOR => 'Secondary Button Text Color',
-        ShopThemeYvesTransfer::SECONDARY_BUTTON_ICON_COLOR => 'Secondary Button Icon Color',
+        ShopThemeYvesTransfer::PRIMARY_BUTTON_HOVER_BACKGROUND_COLOR => 'Primary Button Hover Background Color',
+        ShopThemeYvesTransfer::PRIMARY_BUTTON_HOVER_TEXT_COLOR => 'Primary Button Hover Text Color',
+        ShopThemeYvesTransfer::PRIMARY_BUTTON_HOVER_ICON_COLOR => 'Primary Button Hover Icon Color',
 
         ShopThemeYvesTransfer::ALTERNATIVE_BUTTON_BACKGROUND_COLOR => 'Alternative Button Background Color',
         ShopThemeYvesTransfer::ALTERNATIVE_BUTTON_TEXT_COLOR => 'Alternative Button Text Color',
         ShopThemeYvesTransfer::ALTERNATIVE_BUTTON_ICON_COLOR => 'Alternative Button Icon Color',
-
-        ShopThemeYvesTransfer::SUCCESS_BUTTON_BACKGROUND_COLOR => 'Success Button Background Color',
-        ShopThemeYvesTransfer::SUCCESS_BUTTON_TEXT_COLOR => 'Success Button Text Color',
-        ShopThemeYvesTransfer::SUCCESS_BUTTON_ICON_COLOR => 'Success Button Icon Color',
+        ShopThemeYvesTransfer::ALTERNATIVE_BUTTON_HOVER_BACKGROUND_COLOR => 'Alternative Button Hover Background Color',
+        ShopThemeYvesTransfer::ALTERNATIVE_BUTTON_HOVER_TEXT_COLOR => 'Alternative Button Hover Text Color',
+        ShopThemeYvesTransfer::ALTERNATIVE_BUTTON_HOVER_ICON_COLOR => 'Alternative Button Hover Icon Color',
     ];
 
     /**
