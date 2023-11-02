@@ -15,19 +15,16 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 class ShopThemeYvesColorForm extends AbstractType
 {
     /**
-     * @var string
+     * @var array<string, string>
      */
-    protected const KEY_LABEL = 'label';
-
-    /**
-     * @var string
-     */
-    protected const KEY_BLOCK_PREFIX = 'block_prefix';
+    protected const MAIN_COLOR_MAP = [
+        ShopThemeYvesTransfer::THEME_MAIN_COLOR => 'Theme Main Color',
+    ];
 
     /**
      * @var array<string, string>
      */
-    protected const HEADER_COLOR_FIELDS = [
+    protected const HEADER_COLOR_MAP = [
         ShopThemeYvesTransfer::HEADER_TOP_BACKGROUND_COLOR => 'Header Top Background Color',
         ShopThemeYvesTransfer::HEADER_TOP_TEXT_COLOR => 'Header Top Text Color',
         ShopThemeYvesTransfer::HEADER_TOP_ICON_COLOR => 'Header Top Icon Color',
@@ -42,9 +39,10 @@ class ShopThemeYvesColorForm extends AbstractType
     /**
      * @var array<string, string>
      */
-    protected const FOOTER_COLOR_FIELDS = [
+    protected const FOOTER_COLOR_MAP = [
         ShopThemeYvesTransfer::FOOTER_NEWSLETTER_SECTION_BACKGROUND_COLOR => 'Footer Newsletter Section Background Color',
         ShopThemeYvesTransfer::FOOTER_NEWSLETTER_SECTION_TEXT_COLOR => 'Footer Newsletter Section Text Color',
+        ShopThemeYvesTransfer::FOOTER_NEWSLETTER_SECTION_ICON_COLOR => 'Footer Newsletter Section Icon Color',
         ShopThemeYvesTransfer::FOOTER_LOGO_SECTION_BACKGROUND_COLOR => 'Footer Logo Section Background Color',
         ShopThemeYvesTransfer::FOOTER_LOGO_SECTION_TEXT_COLOR => 'Footer Logo Section Text Color',
         ShopThemeYvesTransfer::FOOTER_LOGO_SECTION_ICON_COLOR => 'Footer Logo Section Icon Color',
@@ -60,7 +58,7 @@ class ShopThemeYvesColorForm extends AbstractType
     /**
      * @var array<string, string>
      */
-    protected const BUTTON_COLOR_FIELDS = [
+    protected const BUTTON_COLOR_MAP = [
         ShopThemeYvesTransfer::PRIMARY_BUTTON_BACKGROUND_COLOR => 'Primary Button Background Color',
         ShopThemeYvesTransfer::PRIMARY_BUTTON_TEXT_COLOR => 'Primary Button Text Color',
         ShopThemeYvesTransfer::PRIMARY_BUTTON_ICON_COLOR => 'Primary Button Icon Color',
@@ -74,6 +72,21 @@ class ShopThemeYvesColorForm extends AbstractType
         ShopThemeYvesTransfer::ALTERNATIVE_BUTTON_HOVER_BACKGROUND_COLOR => 'Alternative Button Hover Background Color',
         ShopThemeYvesTransfer::ALTERNATIVE_BUTTON_HOVER_TEXT_COLOR => 'Alternative Button Hover Text Color',
         ShopThemeYvesTransfer::ALTERNATIVE_BUTTON_HOVER_ICON_COLOR => 'Alternative Button Hover Icon Color',
+    ];
+
+    /**
+     * @var array<string, string>
+     */
+    protected const NOTIFICATION_COLOR_MAP = [
+        ShopThemeYvesTransfer::NOTIFICATION_SUCCESS_BACKGROUND_COLOR => 'Notification Success Background Color',
+        ShopThemeYvesTransfer::NOTIFICATION_SUCCESS_TEXT_COLOR => 'Notification Success Text Color',
+        ShopThemeYvesTransfer::NOTIFICATION_SUCCESS_ICON_COLOR => 'Notification Success Icon Color',
+        ShopThemeYvesTransfer::NOTIFICATION_WARNING_BACKGROUND_COLOR => 'Notification Warning Background Color',
+        ShopThemeYvesTransfer::NOTIFICATION_WARNING_TEXT_COLOR => 'Notification Warning Text Color',
+        ShopThemeYvesTransfer::NOTIFICATION_WARNING_ICON_COLOR => 'Notification Warning Icon Color',
+        ShopThemeYvesTransfer::NOTIFICATION_ALERT_BACKGROUND_COLOR => 'Notification Alert Background Color',
+        ShopThemeYvesTransfer::NOTIFICATION_ALERT_TEXT_COLOR => 'Notification Alert Text Color',
+        ShopThemeYvesTransfer::NOTIFICATION_ALERT_ICON_COLOR => 'Notification Alert Icon Color',
     ];
 
     /**
@@ -97,16 +110,24 @@ class ShopThemeYvesColorForm extends AbstractType
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        foreach (static::HEADER_COLOR_FIELDS as $field => $label) {
+        foreach (static::MAIN_COLOR_MAP as $field => $label) {
+            $this->addColorField($builder, $field, $label, 'main_colors');
+        }
+
+        foreach (static::HEADER_COLOR_MAP as $field => $label) {
             $this->addColorField($builder, $field, $label, 'header_colors');
         }
 
-        foreach (static::FOOTER_COLOR_FIELDS as $field => $label) {
+        foreach (static::FOOTER_COLOR_MAP as $field => $label) {
             $this->addColorField($builder, $field, $label, 'footer_colors');
         }
 
-        foreach (static::BUTTON_COLOR_FIELDS as $field => $label) {
+        foreach (static::BUTTON_COLOR_MAP as $field => $label) {
             $this->addColorField($builder, $field, $label, 'button_colors');
+        }
+
+        foreach (static::NOTIFICATION_COLOR_MAP as $field => $label) {
+            $this->addColorField($builder, $field, $label, 'notification_colors');
         }
     }
 

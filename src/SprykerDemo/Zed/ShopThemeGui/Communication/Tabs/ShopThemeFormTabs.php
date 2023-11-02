@@ -16,12 +16,22 @@ class ShopThemeFormTabs extends AbstractTabs
     /**
      * @var string
      */
+    protected const NAME_LOGO = 'logo';
+
+    /**
+     * @var string
+     */
+    protected const TITLE_LOGO = 'Logos';
+
+    /**
+     * @var string
+     */
     protected const NAME_YVES = 'yves';
 
     /**
      * @var string
      */
-    protected const TITLE_YVES = 'Yves';
+    protected const TITLE_YVES = 'Storefront Colors';
 
     /**
      * @var string
@@ -31,7 +41,7 @@ class ShopThemeFormTabs extends AbstractTabs
     /**
      * @var string
      */
-    protected const TITLE_BACKOFFICE = 'Backoffice';
+    protected const TITLE_BACKOFFICE = 'Back Office Colors';
 
     /**
      * @var string
@@ -41,7 +51,7 @@ class ShopThemeFormTabs extends AbstractTabs
     /**
      * @var string
      */
-    protected const TITLE_MERCHANT_PORTAL = 'Merchant Portal';
+    protected const TITLE_MERCHANT_PORTAL = 'Merchant Portal Colors';
 
     /**
      * @param \Generated\Shared\Transfer\TabsViewTransfer $tabsViewTransfer
@@ -51,6 +61,10 @@ class ShopThemeFormTabs extends AbstractTabs
     protected function build(TabsViewTransfer $tabsViewTransfer): TabsViewTransfer
     {
         return $tabsViewTransfer
+            ->addTab((new TabItemTransfer())
+                ->setName(static::NAME_LOGO)
+                ->setTitle(static::TITLE_LOGO)
+                ->setTemplate('@ShopThemeGui/Partials/shop-theme-logo-tab.twig'))
             ->addTab((new TabItemTransfer())
                 ->setName(static::NAME_YVES)
                 ->setTitle(static::TITLE_YVES)

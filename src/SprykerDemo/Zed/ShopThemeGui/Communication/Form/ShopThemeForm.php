@@ -75,9 +75,9 @@ class ShopThemeForm extends AbstractType
     {
             $this->addThemeNameField($builder)
                 ->addStoreRelationForm($builder)
-                ->addThemeYvesForm($builder)
-                ->addThemeBackofficeForm($builder)
-                ->addThemeMerchantPortalForm($builder)
+                ->addShopThemeYvesColorForm($builder)
+                ->addShopThemeBackofficeColorForm($builder)
+                ->addShopThemeMerchantPortalColorForm($builder)
                 ->addLogoUploadField($builder, $options)
                 ->addBackofficeLogoUploadField($builder, $options)
                 ->addMPLogoUploadField($builder, $options);
@@ -90,7 +90,7 @@ class ShopThemeForm extends AbstractType
      *
      * @return $this
      */
-    protected function addThemeYvesForm(FormBuilderInterface $builder)
+    protected function addShopThemeYvesColorForm(FormBuilderInterface $builder)
     {
         $builder->add(ShopThemeDataTransfer::SHOP_THEME_YVES, ShopThemeYvesColorForm::class, [
             'data_class' => ShopThemeYvesTransfer::class,
@@ -105,7 +105,7 @@ class ShopThemeForm extends AbstractType
      *
      * @return $this
      */
-    protected function addThemeBackofficeForm(FormBuilderInterface $builder)
+    protected function addShopThemeBackofficeColorForm(FormBuilderInterface $builder)
     {
         $builder->add(ShopThemeDataTransfer::SHOP_THEME_BACKOFFICE, ShopThemeBackofficeColorForm::class, [
             'data_class' => ShopThemeBackofficeTransfer::class,
@@ -120,7 +120,7 @@ class ShopThemeForm extends AbstractType
      *
      * @return $this
      */
-    protected function addThemeMerchantPortalForm(FormBuilderInterface $builder)
+    protected function addShopThemeMerchantPortalColorForm(FormBuilderInterface $builder)
     {
         $builder->add(ShopThemeDataTransfer::SHOP_THEME_MERCHANT_PORTAL, ShopThemeMerchantPortalColorForm::class, [
             'data_class' => ShopThemeMerchantPortalTransfer::class,
@@ -141,7 +141,7 @@ class ShopThemeForm extends AbstractType
             'label' => 'Name',
             'required' => true,
             'constraints' => [
-                new NotBlank(['message' => 'The name should not be blank']),
+                new NotBlank(['message' => 'shop-themes.error.blank_name']),
                 new Length(['max' => 255]),
                 $this->getFactory()->createUniqueShopThemeNameConstraint(),
             ],

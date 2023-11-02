@@ -53,7 +53,6 @@ class ShopThemeColorForm extends AbstractType
             'required' => false,
         ]);
         $builder->add(ShopThemeColorTransfer::COLOR, ColorType::class, [
-            'label' => 'Header top background color',
             'property_path' => ShopThemeColorTransfer::COLOR,
         ]);
 
