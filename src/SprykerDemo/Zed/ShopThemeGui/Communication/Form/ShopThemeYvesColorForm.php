@@ -19,6 +19,8 @@ class ShopThemeYvesColorForm extends AbstractType
      */
     protected const MAIN_COLOR_MAP = [
         ShopThemeYvesTransfer::THEME_MAIN_COLOR => 'Theme Main Color',
+        ShopThemeYvesTransfer::THEME_MAIN_COLOR_LIGHTER => 'Theme Main Color Lighter',
+        ShopThemeYvesTransfer::THEME_MAIN_COLOR_DARKER => 'Theme Main Color Darker',
     ];
 
     /**
