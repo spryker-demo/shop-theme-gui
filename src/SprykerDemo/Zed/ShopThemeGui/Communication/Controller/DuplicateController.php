@@ -8,6 +8,7 @@
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Controller;
 
 use Generated\Shared\Transfer\ShopThemeCriteriaTransfer;
+use Generated\Shared\Transfer\ShopThemeResponseTransfer;
 use Generated\Shared\Transfer\ShopThemeTransfer;
 
 class DuplicateController extends BaseSaveController
@@ -16,6 +17,16 @@ class DuplicateController extends BaseSaveController
      * @var string
      */
     protected const SHOP_THEME_SAVED_SUCCESS_MESSAGE = 'Theme successfully duplicated.';
+
+    /**
+     * @param \Generated\Shared\Transfer\ShopThemeTransfer $shopThemeTransfer
+     *
+     * @return \Generated\Shared\Transfer\ShopThemeResponseTransfer
+     */
+    protected function saveShopTheme(ShopThemeTransfer $shopThemeTransfer): ShopThemeResponseTransfer
+    {
+        return $this->getFactory()->getShopThemeFacade()->duplicateShopTheme($shopThemeTransfer);
+    }
 
     /**
      * @param int $idShopTheme

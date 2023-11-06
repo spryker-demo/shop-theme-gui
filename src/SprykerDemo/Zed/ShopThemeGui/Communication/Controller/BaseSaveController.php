@@ -7,6 +7,7 @@
 
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Controller;
 
+use Generated\Shared\Transfer\ShopThemeResponseTransfer;
 use Generated\Shared\Transfer\ShopThemeTransfer;
 use Spryker\Zed\Kernel\Communication\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -61,7 +62,7 @@ abstract class BaseSaveController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             /** @var \Generated\Shared\Transfer\ShopThemeTransfer $shopThemeTransfer */
             $shopThemeTransfer = $form->getData();
-            $shopThemeResponseTransfer = $this->getFactory()->getShopThemeFacade()->saveShopTheme($shopThemeTransfer);
+            $shopThemeResponseTransfer = $this->saveShopTheme($shopThemeTransfer);
 
             if ($shopThemeResponseTransfer->getIsSuccess()) {
                 $this->addSuccessMessage(static::SHOP_THEME_SAVED_SUCCESS_MESSAGE);
@@ -84,4 +85,11 @@ abstract class BaseSaveController extends AbstractController
      * @return \Generated\Shared\Transfer\ShopThemeTransfer|null
      */
     abstract protected function findShopThemeTransfer(int $idShopTheme): ?ShopThemeTransfer;
+
+    /**
+     * @param \Generated\Shared\Transfer\ShopThemeTransfer $shopThemeTransfer
+     *
+     * @return \Generated\Shared\Transfer\ShopThemeResponseTransfer
+     */
+    abstract protected function saveShopTheme(ShopThemeTransfer $shopThemeTransfer): ShopThemeResponseTransfer;
 }
