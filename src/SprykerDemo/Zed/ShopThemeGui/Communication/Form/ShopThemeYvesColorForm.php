@@ -21,6 +21,7 @@ class ShopThemeYvesColorForm extends AbstractType
         ShopThemeYvesTransfer::THEME_MAIN_COLOR => 'Theme Main Color',
         ShopThemeYvesTransfer::THEME_MAIN_COLOR_LIGHTER => 'Theme Main Color Lighter',
         ShopThemeYvesTransfer::THEME_MAIN_COLOR_DARKER => 'Theme Main Color Darker',
+        ShopThemeYvesTransfer::THEME_ALT_COLOR => 'Theme Alternative Color',
     ];
 
     /**
