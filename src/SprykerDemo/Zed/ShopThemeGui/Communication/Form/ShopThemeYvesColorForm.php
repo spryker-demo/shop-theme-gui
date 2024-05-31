@@ -19,8 +19,6 @@ class ShopThemeYvesColorForm extends AbstractType
      */
     protected const MAIN_COLOR_MAP = [
         ShopThemeYvesTransfer::THEME_MAIN_COLOR => 'Theme Main Color',
-        ShopThemeYvesTransfer::THEME_MAIN_COLOR_LIGHTER => 'Theme Main Color Lighter',
-        ShopThemeYvesTransfer::THEME_MAIN_COLOR_DARKER => 'Theme Main Color Darker',
         ShopThemeYvesTransfer::THEME_ALT_COLOR => 'Theme Alternative Color',
     ];
 
@@ -30,13 +28,10 @@ class ShopThemeYvesColorForm extends AbstractType
     protected const HEADER_COLOR_MAP = [
         ShopThemeYvesTransfer::HEADER_TOP_BACKGROUND_COLOR => 'Header Top Background Color',
         ShopThemeYvesTransfer::HEADER_TOP_TEXT_COLOR => 'Header Top Text Color',
-        ShopThemeYvesTransfer::HEADER_TOP_ICON_COLOR => 'Header Top Icon Color',
         ShopThemeYvesTransfer::HEADER_MAIN_BACKGROUND_COLOR => 'Header Main Background Color',
         ShopThemeYvesTransfer::HEADER_MAIN_TEXT_COLOR => 'Header Main Text Color',
-        ShopThemeYvesTransfer::HEADER_MAIN_ICON_COLOR => 'Header Main Icon Color',
         ShopThemeYvesTransfer::HEADER_BOTTOM_BACKGROUND_COLOR => 'Header Bottom Background Color',
         ShopThemeYvesTransfer::HEADER_BOTTOM_TEXT_COLOR => 'Header Bottom Text Color',
-        ShopThemeYvesTransfer::HEADER_BOTTOM_ICON_COLOR => 'Header Bottom Icon Color',
     ];
 
     /**
@@ -45,17 +40,12 @@ class ShopThemeYvesColorForm extends AbstractType
     protected const FOOTER_COLOR_MAP = [
         ShopThemeYvesTransfer::FOOTER_NEWSLETTER_SECTION_BACKGROUND_COLOR => 'Footer Newsletter Section Background Color',
         ShopThemeYvesTransfer::FOOTER_NEWSLETTER_SECTION_TEXT_COLOR => 'Footer Newsletter Section Text Color',
-        ShopThemeYvesTransfer::FOOTER_NEWSLETTER_SECTION_ICON_COLOR => 'Footer Newsletter Section Icon Color',
         ShopThemeYvesTransfer::FOOTER_LOGO_SECTION_BACKGROUND_COLOR => 'Footer Logo Section Background Color',
         ShopThemeYvesTransfer::FOOTER_LOGO_SECTION_TEXT_COLOR => 'Footer Logo Section Text Color',
-        ShopThemeYvesTransfer::FOOTER_LOGO_SECTION_ICON_COLOR => 'Footer Logo Section Icon Color',
         ShopThemeYvesTransfer::FOOTER_NAVIGATION_SECTION_BACKGROUND_COLOR => 'Footer Navigation Section Background Color',
         ShopThemeYvesTransfer::FOOTER_NAVIGATION_SECTION_TEXT_COLOR => 'Footer Navigation Section Text Color',
-        ShopThemeYvesTransfer::FOOTER_NAVIGATION_SECTION_ICON_COLOR => 'Footer Navigation Section Icon Color',
         ShopThemeYvesTransfer::FOOTER_COPYRIGHT_SECTION_BACKGROUND_COLOR => 'Footer Copyright Section Background Color',
         ShopThemeYvesTransfer::FOOTER_COPYRIGHT_SECTION_TEXT_COLOR => 'Footer Copyright Section Text Color',
-        ShopThemeYvesTransfer::FOOTER_COPYRIGHT_SECTION_ICON_COLOR => 'Footer Copyright Section Icon Color',
-
     ];
 
     /**
@@ -64,17 +54,6 @@ class ShopThemeYvesColorForm extends AbstractType
     protected const BUTTON_COLOR_MAP = [
         ShopThemeYvesTransfer::PRIMARY_BUTTON_BACKGROUND_COLOR => 'Primary Button Background Color',
         ShopThemeYvesTransfer::PRIMARY_BUTTON_TEXT_COLOR => 'Primary Button Text Color',
-        ShopThemeYvesTransfer::PRIMARY_BUTTON_ICON_COLOR => 'Primary Button Icon Color',
-        ShopThemeYvesTransfer::PRIMARY_BUTTON_HOVER_BACKGROUND_COLOR => 'Primary Button Hover Background Color',
-        ShopThemeYvesTransfer::PRIMARY_BUTTON_HOVER_TEXT_COLOR => 'Primary Button Hover Text Color',
-        ShopThemeYvesTransfer::PRIMARY_BUTTON_HOVER_ICON_COLOR => 'Primary Button Hover Icon Color',
-
-        ShopThemeYvesTransfer::ALTERNATIVE_BUTTON_BACKGROUND_COLOR => 'Alternative Button Background Color',
-        ShopThemeYvesTransfer::ALTERNATIVE_BUTTON_TEXT_COLOR => 'Alternative Button Text Color',
-        ShopThemeYvesTransfer::ALTERNATIVE_BUTTON_ICON_COLOR => 'Alternative Button Icon Color',
-        ShopThemeYvesTransfer::ALTERNATIVE_BUTTON_HOVER_BACKGROUND_COLOR => 'Alternative Button Hover Background Color',
-        ShopThemeYvesTransfer::ALTERNATIVE_BUTTON_HOVER_TEXT_COLOR => 'Alternative Button Hover Text Color',
-        ShopThemeYvesTransfer::ALTERNATIVE_BUTTON_HOVER_ICON_COLOR => 'Alternative Button Hover Icon Color',
     ];
 
     /**
@@ -83,13 +62,10 @@ class ShopThemeYvesColorForm extends AbstractType
     protected const NOTIFICATION_COLOR_MAP = [
         ShopThemeYvesTransfer::NOTIFICATION_SUCCESS_BACKGROUND_COLOR => 'Notification Success Background Color',
         ShopThemeYvesTransfer::NOTIFICATION_SUCCESS_TEXT_COLOR => 'Notification Success Text Color',
-        ShopThemeYvesTransfer::NOTIFICATION_SUCCESS_ICON_COLOR => 'Notification Success Icon Color',
         ShopThemeYvesTransfer::NOTIFICATION_WARNING_BACKGROUND_COLOR => 'Notification Warning Background Color',
         ShopThemeYvesTransfer::NOTIFICATION_WARNING_TEXT_COLOR => 'Notification Warning Text Color',
-        ShopThemeYvesTransfer::NOTIFICATION_WARNING_ICON_COLOR => 'Notification Warning Icon Color',
         ShopThemeYvesTransfer::NOTIFICATION_ALERT_BACKGROUND_COLOR => 'Notification Alert Background Color',
         ShopThemeYvesTransfer::NOTIFICATION_ALERT_TEXT_COLOR => 'Notification Alert Text Color',
-        ShopThemeYvesTransfer::NOTIFICATION_ALERT_ICON_COLOR => 'Notification Alert Icon Color',
     ];
 
     /**

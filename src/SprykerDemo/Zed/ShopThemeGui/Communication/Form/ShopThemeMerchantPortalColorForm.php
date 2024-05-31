@@ -19,8 +19,6 @@ class ShopThemeMerchantPortalColorForm extends AbstractType
      */
     protected const COLOR_FIELDS = [
         ShopThemeMerchantPortalTransfer::MP_THEME_COLOR => 'Merchant Portal Theme Color',
-        ShopThemeMerchantPortalTransfer::MP_THEME_LIGHT_COLOR => 'Merchant Portal Light Theme Color',
-        ShopThemeMerchantPortalTransfer::MP_THEME_DARK_COLOR => 'Merchant Portal Dark Theme Color',
     ];
 
     /**
