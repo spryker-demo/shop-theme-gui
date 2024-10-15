@@ -4,5 +4,5 @@
  */
 
 'use strict';
-
 require('../sass/main.scss');
+require('./modules/spryker-yves-css-editor');

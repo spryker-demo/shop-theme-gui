@@ -54,6 +54,16 @@ class ShopThemeFormTabs extends AbstractTabs
     protected const TITLE_MERCHANT_PORTAL = 'Merchant Portal Colors';
 
     /**
+     * @var string
+     */
+    protected const NAME_STOREFRONT_CSS = 'css';
+
+    /**
+     * @var string
+     */
+    protected const TITLE_STOREFRONT_CSS = 'Storefront CSS';
+
+    /**
      * @param \Generated\Shared\Transfer\TabsViewTransfer $tabsViewTransfer
      *
      * @return \Generated\Shared\Transfer\TabsViewTransfer
@@ -76,6 +86,10 @@ class ShopThemeFormTabs extends AbstractTabs
             ->addTab((new TabItemTransfer())
                 ->setName(static::NAME_MERCHANT_PORTAL)
                 ->setTitle(static::TITLE_MERCHANT_PORTAL)
-                ->setTemplate('@ShopThemeGui/Partials/shop-theme-mp-tab.twig'));
+                ->setTemplate('@ShopThemeGui/Partials/shop-theme-mp-tab.twig'))
+            ->addTab((new TabItemTransfer())
+                ->setName(static::NAME_STOREFRONT_CSS)
+                ->setTitle(static::TITLE_STOREFRONT_CSS)
+                ->setTemplate('@ShopThemeGui/Partials/shop-theme-yves-css-tab.twig'));
     }
 }
