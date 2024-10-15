@@ -24,4 +24,4 @@ class SprykerYvesCssEditor {
 
 document.addEventListener('DOMContentLoaded', function () {
     const editor = new SprykerYvesCssEditor('.js-spryker-css-editor');
-})
+});
