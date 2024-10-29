@@ -1,3 +1,7 @@
 <div>
-    <textarea name="" id="" cols="30" rows="10" class="js-spryker-css-editor"></textarea>
+    {%  set fieldName = form.css.vars.full_name %}
+    {%  set fieldId = form.css.vars.id  %}
+    <textarea name="{{ fieldName }}" id="fieldId" cols="30" rows="10" class="js-spryker-css-editor"></textarea>
+
+    {% do form.css.setRendered %}
 </div>

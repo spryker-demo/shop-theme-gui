@@ -9,6 +9,7 @@ namespace SprykerDemo\Zed\ShopThemeGui\Communication\Controller;
 
 use Generated\Shared\Transfer\ShopThemeDataTransfer;
 use Generated\Shared\Transfer\ShopThemeTransfer;
+use Generated\Shared\Transfer\ShopThemeYvesTransfer;
 use Spryker\Zed\Kernel\Communication\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -36,7 +37,8 @@ class CreateController extends AbstractController
     {
         $form = $this
             ->getFactory()
-            ->getThemeForm((new ShopThemeTransfer())->setShopThemeData(new ShopThemeDataTransfer()))
+            ->getThemeForm((new ShopThemeTransfer())
+                ->setShopThemeData((new ShopThemeDataTransfer())->setShopThemeYves(new ShopThemeYvesTransfer())))
             ->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {

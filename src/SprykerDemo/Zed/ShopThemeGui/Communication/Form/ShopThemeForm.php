@@ -17,6 +17,7 @@ use SprykerDemo\Zed\ShopThemeGui\ShopThemeGuiConfig;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -80,7 +81,8 @@ class ShopThemeForm extends AbstractType
                 ->addShopThemeMerchantPortalColorForm($builder)
                 ->addLogoUploadField($builder, $options)
                 ->addBackofficeLogoUploadField($builder, $options)
-                ->addMPLogoUploadField($builder, $options);
+                ->addMPLogoUploadField($builder, $options)
+                ->addYvesCssField($builder);
 
         $builder->addEventSubscriber($this->getFactory()->createThemeFormFileUploadEventSubscriber());
     }
@@ -299,6 +301,24 @@ class ShopThemeForm extends AbstractType
             'label' => 'RESTORE DEFAULT LOGO',
             'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' . ShopThemeDataTransfer::DELETE_MP_LOGO,
             'required' => false,
+        ]);
+
+        return $this;
+    }
+
+    /**
+     * @param \Symfony\Component\Form\FormBuilderInterface $builder
+     *
+     * @return $this
+     */
+    protected function addYvesCssField(FormBuilderInterface $builder)
+    {
+        $builder->add(ShopThemeYvesTransfer::CSS, TextareaType::class, [
+            'label' => 'CSS',
+            'required' => false,
+            'property_path' => ShopThemeTransfer::SHOP_THEME_DATA . '.' .
+                ShopThemeDataTransfer::SHOP_THEME_YVES . '.' .
+                ShopThemeYvesTransfer::CSS,
         ]);
 
         return $this;
