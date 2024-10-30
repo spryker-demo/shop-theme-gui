@@ -9,22 +9,32 @@ class SprykerYvesCssEditor {
     }
 
     initialize() {
+        const cssTab = document.querySelector('#tab-content-css');
+        const styles = "display: block; position: absolute; top: 0; left: 0;";
+        cssTab.style.cssText = styles;
         $(this.cssEditor).summernote({
             height: 300,
             maxHeight: 600,
             focus: true,
             toolbar: [],
             codemirror: {
-                mode: 'text/css',
+                value: this.cssEditor.value,
             },
             callbacks: {
                 onBlurCodeview: (contents, $editable) => {
                     this.cssEditor.value = contents;
                 },
+
+                onInit: (contents)=>{
+                    $(this.cssEditor).summernote('codeview.activate');
+                }
             },
         });
 
-        $(this.cssEditor).summernote('codeview.activate');
+        cssTab.style.cssText = '';
+
+
+        // this.cssEditor.dispatchEvent(new Event('click'));
     }
 }
 
