@@ -4,6 +4,7 @@ require('summernote');
 class SprykerYvesCssEditor {
     constructor(editorClassname) {
         this.cssEditor = document.querySelector(editorClassname);
+        this.editorClassname = editorClassname;
         this.initialize();
     }
 
@@ -15,6 +16,11 @@ class SprykerYvesCssEditor {
             toolbar: [],
             codemirror: {
                 mode: 'text/css',
+            },
+            callbacks: {
+                onBlurCodeview: (contents, $editable) => {
+                    this.cssEditor.value = contents;
+                },
             },
         });
 
