@@ -2,9 +2,10 @@ require('codemirror/mode/css/css.js');
 require('summernote');
 
 class SprykerYvesCssEditor {
-    constructor(editorClassname) {
-        this.cssEditor = document.querySelector(editorClassname);
-        this.editorClassname = editorClassname;
+    constructor(editorClassName) {
+        debugger;
+        this.cssEditor = document.querySelector(editorClassName);
+        this.editorClassName = editorClassName;
         this.initialize();
     }
 
@@ -21,19 +22,17 @@ class SprykerYvesCssEditor {
                 value: this.cssEditor.value,
             },
             callbacks: {
-                onBlurCodeview: (contents, $editable) => {
+                onBlurCodeview: (contents) => {
                     this.cssEditor.value = contents;
                 },
 
-                onInit: (contents) => {
+                onInit: () => {
                     $(this.cssEditor).summernote('codeview.activate');
                 },
             },
         });
 
         cssTab.style.cssText = '';
-
-        // this.cssEditor.dispatchEvent(new Event('click'));
     }
 }
 
