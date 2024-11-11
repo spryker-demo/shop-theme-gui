@@ -3,7 +3,6 @@ require('summernote');
 
 class SprykerYvesCssEditor {
     constructor(editorClassName) {
-        debugger;
         this.cssEditor = document.querySelector(editorClassName);
         this.editorClassName = editorClassName;
         this.initialize();
