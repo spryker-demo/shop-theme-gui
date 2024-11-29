@@ -14,7 +14,6 @@
     <div class="form-group {{ form.storeRelation.id_stores.vars.errors | length ? 'has-error' : '' }}">
         {{ form_label(form.storeRelation) }}
         {{ form_widget(form.storeRelation) }}
-        {{ form_errors(form.storeRelation) }}
         {{ form_errors(form.storeRelation.id_stores) }}
     </div>
 </fieldset>

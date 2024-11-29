@@ -16,6 +16,7 @@ use Spryker\Zed\Store\Business\StoreFacadeInterface;
 use Spryker\Zed\Translator\Business\TranslatorFacadeInterface;
 use SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ActivateThemeForm;
+use SprykerDemo\Zed\ShopThemeGui\Communication\Form\Constraint\RequiredStoresConstraint;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\Constraint\UniqueShopThemeNameConstraint;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\Constraint\ValidStoreRelationConstraint;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\DeactivateThemeForm;
@@ -170,6 +171,14 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
     public function createValidStoreRelationConstraint(): Constraint
     {
         return new ValidStoreRelationConstraint($this->getShopThemeFacade());
+    }
+
+    /**
+     * @return \Symfony\Component\Validator\Constraint
+     */
+    public function createRequiredStoresConstraint(): Constraint
+    {
+        return new RequiredStoresConstraint();
     }
 
     /**

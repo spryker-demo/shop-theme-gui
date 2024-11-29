@@ -167,6 +167,7 @@ class ShopThemeForm extends AbstractType
                 'required' => true,
                 'constraints' => [
                     $this->getFactory()->createValidStoreRelationConstraint(),
+                    $this->getFactory()->createRequiredStoresConstraint(),
                 ],
             ],
         );

@@ -1,0 +1,6 @@
+shop-themes.error.blank_name,Le nom est requis.
+shop-themes.error.store_already_used_in_active_theme,"Vous ne pouvez attribuer que des magasins qui ne sont pas utilisés dans des thèmes actifs pendant que le thème actuel est également actif."
+shop-themes.error.update_failed,"Échec de la mise à jour."
+shop-themes.error.name_is_not_unique,"Le nom du thème de la boutique doit être unique."
+shop-themes.form.file_constraint,"Types de fichiers autorisés : fileTypes (Taille maximale : maxSize). Taille recommandée : width(px) x height(px)"
+shop-themes.error.stores_field_is_required,Le champ des magasins est obligatoire.
