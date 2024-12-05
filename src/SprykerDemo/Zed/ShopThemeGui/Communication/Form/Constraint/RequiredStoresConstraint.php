@@ -14,13 +14,13 @@ class RequiredStoresConstraint extends Constraint
     /**
      * @var string
      */
-    protected const ERROR_MESSAGE_STORES_REQUIRED = 'shop-themes.error.stores_field_is_required';
+    protected const ERROR_MESSAGE_STORES_FIELD_REQUIRED = 'shop-themes.error.stores_field_is_required';
 
     /**
      * @return string
      */
     public function getMessage(): string
     {
-        return static::ERROR_MESSAGE_STORES_REQUIRED;
+        return static::ERROR_MESSAGE_STORES_FIELD_REQUIRED;
     }
 }

@@ -1,6 +1,6 @@
-shop-themes.error.blank_name,Bitte wählen Sie mindestens einen Shop aus.
+shop-themes.error.blank_name,Name ist erforderlich.
 shop-themes.error.stores_field_is_required,Bitte wählen Sie mindestens einen Shop aus.
 shop-themes.error.store_already_used_in_active_theme,"Sie können nur Stores zuweisen, die nicht in aktiven Themes verwendet werden, während das aktuelle Theme ebenfalls aktiv ist."
 shop-themes.error.update_failed,Update fehlgeschlagen.
-shop-themes.error.name_is_not_unique,Shop theme name must be unique
+shop-themes.error.name_is_not_unique,Shop-Theme-Name muss eindeutig sein
 shop-themes.form.file_constraint,"Allowed file types: fileTypes (Max size: maxSize). Recommended size: width(px) x height(px)"
