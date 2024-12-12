@@ -17,9 +17,7 @@ class SprykerYvesCssEditor {
             maxHeight: 600,
             focus: true,
             toolbar: [],
-            codemirror: {
-                value: this.cssEditor.value,
-            },
+            codemirror: {},
             callbacks: {
                 onBlurCodeview: (contents) => {
                     this.cssEditor.value = contents;
