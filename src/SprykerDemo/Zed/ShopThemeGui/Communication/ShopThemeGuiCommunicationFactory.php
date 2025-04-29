@@ -12,8 +12,8 @@ use Orm\Zed\ShopTheme\Persistence\SpyShopThemeQuery;
 use Spryker\Zed\Gui\Communication\Tabs\AbstractTabs;
 use Spryker\Zed\Kernel\Communication\AbstractCommunicationFactory;
 use Spryker\Zed\Kernel\Communication\Form\FormTypeInterface;
-use Spryker\Zed\Store\Business\StoreFacadeInterface;
 use Spryker\Zed\Translator\Business\TranslatorFacadeInterface;
+use Spryker\Zed\User\Business\UserFacadeInterface;
 use SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ActivateThemeForm;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\Constraint\RequiredStoresConstraint;
@@ -23,8 +23,10 @@ use SprykerDemo\Zed\ShopThemeGui\Communication\Form\DeactivateThemeForm;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ShopThemeForm;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ThemeDeleteConfirmForm;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ThemeFormFileUploadEventSubscriber;
-use SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeDataReader;
-use SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeDataReaderInterface;
+use SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeReader;
+use SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeReaderInterface;
+use SprykerDemo\Zed\ShopThemeGui\Communication\Reader\UserStoreShopThemeDataReader;
+use SprykerDemo\Zed\ShopThemeGui\Communication\Reader\UserStoreShopThemeDataReaderInterface;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Table\ThemeTable;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Tabs\ShopThemeFormTabs;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Twig\BackofficeLogoTwigFunctionProvider;
@@ -190,11 +192,22 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
     }
 
     /**
-     * @return \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeDataReaderInterface
+     * @return \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeReaderInterface
      */
-    public function createActiveShopThemeDataReader(): ActiveShopThemeDataReaderInterface
+    public function createActiveShopThemeReader(): ActiveShopThemeReaderInterface
     {
-        return new ActiveShopThemeDataReader($this->getStoreFacade(), $this->getShopThemeFacade());
+        return new ActiveShopThemeReader($this->getShopThemeFacade());
+    }
+
+    /**
+     * @return \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\UserStoreShopThemeDataReaderInterface
+     */
+    public function createUserStoreShopThemeDataReader(): UserStoreShopThemeDataReaderInterface
+    {
+        return new UserStoreShopThemeDataReader(
+            $this->createActiveShopThemeReader(),
+            $this->getUserFacade(),
+        );
     }
 
     /**
@@ -202,7 +215,7 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
      */
     public function createBackofficeLogoTwigFunctionProvider(): BackofficeLogoTwigFunctionProvider
     {
-        return new BackofficeLogoTwigFunctionProvider($this->createActiveShopThemeDataReader());
+        return new BackofficeLogoTwigFunctionProvider($this->createUserStoreShopThemeDataReader());
     }
 
     /**
@@ -210,7 +223,7 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
      */
     public function createMPLogoTwigFunctionProvider(): MPLogoTwigFunctionProvider
     {
-        return new MPLogoTwigFunctionProvider($this->createActiveShopThemeDataReader());
+        return new MPLogoTwigFunctionProvider($this->createUserStoreShopThemeDataReader());
     }
 
     /**
@@ -218,15 +231,7 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
      */
     public function createGuiThemeTwigFunctionProvider(): GuiThemeTwigFunctionProvider
     {
-        return new GuiThemeTwigFunctionProvider($this->createActiveShopThemeDataReader());
-    }
-
-    /**
-     * @return \Spryker\Zed\Store\Business\StoreFacadeInterface
-     */
-    public function getStoreFacade(): StoreFacadeInterface
-    {
-        return $this->getProvidedDependency(ShopThemeGuiDependencyProvider::FACADE_STORE);
+        return new GuiThemeTwigFunctionProvider($this->createUserStoreShopThemeDataReader());
     }
 
     /**
@@ -235,5 +240,13 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
     public function getTranslatorFacade(): TranslatorFacadeInterface
     {
         return $this->getProvidedDependency(ShopThemeGuiDependencyProvider::FACADE_TRANSLATOR);
+    }
+
+    /**
+     * @return \Spryker\Zed\User\Business\UserFacadeInterface
+     */
+    public function getUserFacade(): UserFacadeInterface
+    {
+        return $this->getProvidedDependency(ShopThemeGuiDependencyProvider::FACADE_USER);
     }
 }

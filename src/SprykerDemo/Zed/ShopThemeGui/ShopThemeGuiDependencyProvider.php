@@ -33,12 +33,12 @@ class ShopThemeGuiDependencyProvider extends AbstractBundleDependencyProvider
     /**
      * @var string
      */
-    public const FACADE_STORE = 'FACADE_STORE';
+    public const FACADE_TRANSLATOR = 'FACADE_TRANSLATOR';
 
     /**
      * @var string
      */
-    public const FACADE_TRANSLATOR = 'FACADE_TRANSLATOR';
+    public const FACADE_USER = 'FACADE_USER';
 
     /**
      * @param \Spryker\Zed\Kernel\Container $container
@@ -50,8 +50,8 @@ class ShopThemeGuiDependencyProvider extends AbstractBundleDependencyProvider
         $container = $this->addShopThemeFacade($container);
         $container = $this->addShopThemeQuery($container);
         $container = $this->addStoreRelationFormTypePlugin($container);
-        $container = $this->addStoreFacade($container);
         $container = $this->addTranslatorFacade($container);
+        $container = $this->addUserFacade($container);
 
         return $container;
     }
@@ -120,10 +120,10 @@ class ShopThemeGuiDependencyProvider extends AbstractBundleDependencyProvider
      *
      * @return \Spryker\Zed\Kernel\Container
      */
-    protected function addStoreFacade(Container $container): Container
+    protected function addTranslatorFacade(Container $container): Container
     {
-        $container->set(static::FACADE_STORE, function (Container $container) {
-            return $container->getLocator()->store()->facade();
+        $container->set(static::FACADE_TRANSLATOR, function (Container $container) {
+            return $container->getLocator()->translator()->facade();
         });
 
         return $container;
@@ -134,10 +134,10 @@ class ShopThemeGuiDependencyProvider extends AbstractBundleDependencyProvider
      *
      * @return \Spryker\Zed\Kernel\Container
      */
-    protected function addTranslatorFacade(Container $container): Container
+    protected function addUserFacade(Container $container): Container
     {
-        $container->set(static::FACADE_TRANSLATOR, function (Container $container) {
-            return $container->getLocator()->translator()->facade();
+        $container->set(static::FACADE_USER, function (Container $container) {
+            return $container->getLocator()->user()->facade();
         });
 
         return $container;

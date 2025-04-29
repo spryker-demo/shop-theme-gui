@@ -8,7 +8,7 @@
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Twig;
 
 use Spryker\Shared\Twig\TwigFunctionProvider;
-use SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeDataReaderInterface;
+use SprykerDemo\Zed\ShopThemeGui\Communication\Reader\UserStoreShopThemeDataReaderInterface;
 use Twig\Environment;
 
 class MPLogoTwigFunctionProvider extends TwigFunctionProvider
@@ -19,16 +19,16 @@ class MPLogoTwigFunctionProvider extends TwigFunctionProvider
     protected const FUNCTION_NAME = 'mpLogo';
 
     /**
-     * @var \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeDataReaderInterface
+     * @var \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\UserStoreShopThemeDataReaderInterface
      */
-    protected ActiveShopThemeDataReaderInterface $activeShopThemeDataReader;
+    protected UserStoreShopThemeDataReaderInterface $userStoreShopThemeDataReader;
 
     /**
-     * @param \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeDataReaderInterface $activeShopThemeDataReader
+     * @param \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\UserStoreShopThemeDataReaderInterface $userStoreShopThemeDataReader
      */
-    public function __construct(ActiveShopThemeDataReaderInterface $activeShopThemeDataReader)
+    public function __construct(UserStoreShopThemeDataReaderInterface $userStoreShopThemeDataReader)
     {
-        $this->activeShopThemeDataReader = $activeShopThemeDataReader;
+        $this->userStoreShopThemeDataReader = $userStoreShopThemeDataReader;
     }
 
     /**
@@ -42,7 +42,7 @@ class MPLogoTwigFunctionProvider extends TwigFunctionProvider
         string $class = ''
     ): string {
         return $environment->render('@ShopThemeGui/Partials/mp-logo.twig', [
-            'mpLogoUrl' => $this->activeShopThemeDataReader->getShopThemeData()->getMpLogoUrl(),
+            'mpLogoUrl' => $this->userStoreShopThemeDataReader->getShopThemeData()->getMpLogoUrl(),
             'class' => $class,
         ]);
     }

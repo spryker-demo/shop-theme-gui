@@ -9,7 +9,7 @@ namespace SprykerDemo\Zed\ShopThemeGui\Communication\Reader;
 
 use Generated\Shared\Transfer\ShopThemeDataTransfer;
 
-interface ActiveShopThemeDataReaderInterface
+interface UserStoreShopThemeDataReaderInterface
 {
     /**
      * @return \Generated\Shared\Transfer\ShopThemeDataTransfer
