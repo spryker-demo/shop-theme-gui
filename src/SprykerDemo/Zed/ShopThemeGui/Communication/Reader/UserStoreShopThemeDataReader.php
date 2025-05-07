@@ -46,7 +46,7 @@ class UserStoreShopThemeDataReader implements UserStoreShopThemeDataReaderInterf
             return new ShopThemeDataTransfer();
         }
 
-        $idUser = $this->userFacade->getCurrentUser()->getIdUser();
+        $idUser = $this->userFacade->getCurrentUser()->getIdUserOrFail();
         $userTransfer = $this->findUserTransferById($idUser);
 
         if (!$userTransfer || !$userTransfer->getFkStore()) {

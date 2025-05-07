@@ -25,7 +25,7 @@ class ActiveShopThemeReader implements ActiveShopThemeReaderInterface
     protected ShopThemeFacadeInterface $shopThemeFacade;
 
     /**
-     * @var array<\Generated\Shared\Transfer\ShopThemeTransfer|null>
+     * @var array<\Generated\Shared\Transfer\ShopThemeTransfer>
      */
     protected static array $shopThemeTransfers;
 
