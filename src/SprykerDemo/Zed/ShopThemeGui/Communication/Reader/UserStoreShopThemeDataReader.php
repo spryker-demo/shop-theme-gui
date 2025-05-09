@@ -16,9 +16,9 @@ use Spryker\Zed\User\Business\UserFacadeInterface;
 class UserStoreShopThemeDataReader implements UserStoreShopThemeDataReaderInterface
 {
     /**
-     * @var \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeReaderInterface
+     * @var \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\StoreActiveShopThemeReaderInterface
      */
-    protected ActiveShopThemeReaderInterface $activeShopThemeReader;
+    protected StoreActiveShopThemeReaderInterface $storeActiveShopThemeReader;
 
     /**
      * @var \Spryker\Zed\User\Business\UserFacadeInterface
@@ -26,14 +26,14 @@ class UserStoreShopThemeDataReader implements UserStoreShopThemeDataReaderInterf
     protected UserFacadeInterface $userFacade;
 
     /**
-     * @param \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeReaderInterface $activeShopThemeReader
+     * @param \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\StoreActiveShopThemeReaderInterface $storeActiveShopThemeReader
      * @param \Spryker\Zed\User\Business\UserFacadeInterface $userFacade
      */
     public function __construct(
-        ActiveShopThemeReaderInterface $activeShopThemeReader,
+        StoreActiveShopThemeReaderInterface $storeActiveShopThemeReader,
         UserFacadeInterface $userFacade
     ) {
-        $this->activeShopThemeReader = $activeShopThemeReader;
+        $this->storeActiveShopThemeReader = $storeActiveShopThemeReader;
         $this->userFacade = $userFacade;
     }
 
@@ -53,29 +53,9 @@ class UserStoreShopThemeDataReader implements UserStoreShopThemeDataReaderInterf
             return new ShopThemeDataTransfer();
         }
 
-        return $this->findShopThemeDataByIdStore($userTransfer->getFkStore()) ?? new ShopThemeDataTransfer();
-    }
+        $shopThemeTransfer = $this->storeActiveShopThemeReader->findShopThemeByIdStore($userTransfer->getFkStore());
 
-    /**
-     * @param int $idStore
-     *
-     * @return \Generated\Shared\Transfer\ShopThemeDataTransfer|null
-     */
-    protected function findShopThemeDataByIdStore(int $idStore): ?ShopThemeDataTransfer
-    {
-        $shopThemeTransfers = $this->activeShopThemeReader->getShopThemes();
-
-        foreach ($shopThemeTransfers as $shopThemeTransfer) {
-            $storeTransfers = $shopThemeTransfer->getStoreRelationOrFail()->getStores();
-
-            foreach ($storeTransfers as $storeTransfer) {
-                if ($storeTransfer->getIdStore() === $idStore) {
-                    return $shopThemeTransfer->getShopThemeData();
-                }
-            }
-        }
-
-        return null;
+        return $shopThemeTransfer ? $shopThemeTransfer->getShopThemeDataOrFail() : new ShopThemeDataTransfer();
     }
 
     /**
