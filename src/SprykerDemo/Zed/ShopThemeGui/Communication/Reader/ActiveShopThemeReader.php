@@ -1,0 +1,72 @@
+<?php
+
+/**
+ * Copyright © 2016-present Spryker Systems GmbH. All rights reserved.
+ * Use of this software requires acceptance of the Evaluation License Agreement. See LICENSE file.
+ */
+
+namespace SprykerDemo\Zed\ShopThemeGui\Communication\Reader;
+
+use Generated\Shared\Transfer\ShopThemeCriteriaTransfer;
+use Generated\Shared\Transfer\ShopThemeDataTransfer;
+use Generated\Shared\Transfer\ShopThemeTransfer;
+use SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface;
+
+class ActiveShopThemeReader implements ActiveShopThemeReaderInterface
+{
+    /**
+     * @uses \Orm\Zed\ShopTheme\Persistence\Map\SpyShopThemeTableMap::COL_STATUS_ACTIVE
+     *
+     * @var string
+     */
+    protected const STATUS_ACTIVE = 'active';
+
+    /**
+     * @var \SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface
+     */
+    protected ShopThemeFacadeInterface $shopThemeFacade;
+
+    /**
+     * @var array<int, \Generated\Shared\Transfer\ShopThemeTransfer|null>
+     */
+    protected static array $shopThemeTransfers;
+
+    /**
+     * @param \SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface $shopThemeFacade
+     */
+    public function __construct(ShopThemeFacadeInterface $shopThemeFacade)
+    {
+        $this->shopThemeFacade = $shopThemeFacade;
+        static::$shopThemeTransfers = [];
+    }
+
+    /**
+     * @param int $idStore
+     *
+     * @return \Generated\Shared\Transfer\ShopThemeDataTransfer
+     */
+    public function getShopThemeDataByIdStore(int $idStore): ShopThemeDataTransfer
+    {
+        $activeShopThemeTransfer = $this->findActiveShopThemeByIdStore($idStore);
+
+        return $activeShopThemeTransfer && $activeShopThemeTransfer->getShopThemeData() ? $activeShopThemeTransfer->getShopThemeData() : new ShopThemeDataTransfer();
+    }
+
+    /**
+     * @param int $idStore
+     *
+     * @return \Generated\Shared\Transfer\ShopThemeTransfer|null
+     */
+    protected function findActiveShopThemeByIdStore(int $idStore): ?ShopThemeTransfer
+    {
+        if (!static::$shopThemeTransfers || !array_key_exists($idStore, static::$shopThemeTransfers)) {
+            static::$shopThemeTransfers[$idStore] = $this->shopThemeFacade->findShopTheme(
+                (new ShopThemeCriteriaTransfer())
+                    ->setStoreIds([$idStore])
+                    ->setStatus(static::STATUS_ACTIVE),
+            );
+        }
+
+        return static::$shopThemeTransfers[$idStore];
+    }
+}

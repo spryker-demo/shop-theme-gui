@@ -16,9 +16,9 @@ use Spryker\Zed\User\Business\UserFacadeInterface;
 class UserStoreShopThemeDataReader implements UserStoreShopThemeDataReaderInterface
 {
     /**
-     * @var \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\StoreActiveShopThemeReaderInterface
+     * @var \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeReaderInterface
      */
-    protected StoreActiveShopThemeReaderInterface $storeActiveShopThemeReader;
+    protected ActiveShopThemeReaderInterface $activeShopThemeReader;
 
     /**
      * @var \Spryker\Zed\User\Business\UserFacadeInterface
@@ -26,14 +26,14 @@ class UserStoreShopThemeDataReader implements UserStoreShopThemeDataReaderInterf
     protected UserFacadeInterface $userFacade;
 
     /**
-     * @param \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\StoreActiveShopThemeReaderInterface $storeActiveShopThemeReader
+     * @param \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeReaderInterface $activeShopThemeReader
      * @param \Spryker\Zed\User\Business\UserFacadeInterface $userFacade
      */
     public function __construct(
-        StoreActiveShopThemeReaderInterface $storeActiveShopThemeReader,
+        ActiveShopThemeReaderInterface $activeShopThemeReader,
         UserFacadeInterface $userFacade
     ) {
-        $this->storeActiveShopThemeReader = $storeActiveShopThemeReader;
+        $this->activeShopThemeReader = $activeShopThemeReader;
         $this->userFacade = $userFacade;
     }
 
@@ -53,9 +53,7 @@ class UserStoreShopThemeDataReader implements UserStoreShopThemeDataReaderInterf
             return new ShopThemeDataTransfer();
         }
 
-        $shopThemeTransfer = $this->storeActiveShopThemeReader->findShopThemeByIdStore($userTransfer->getFkStore());
-
-        return $shopThemeTransfer ? $shopThemeTransfer->getShopThemeDataOrFail() : new ShopThemeDataTransfer();
+        return $this->activeShopThemeReader->getShopThemeDataByIdStore($userTransfer->getFkStore());
     }
 
     /**
