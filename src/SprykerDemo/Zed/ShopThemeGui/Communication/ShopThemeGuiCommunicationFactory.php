@@ -23,8 +23,8 @@ use SprykerDemo\Zed\ShopThemeGui\Communication\Form\DeactivateThemeForm;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ShopThemeForm;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ThemeDeleteConfirmForm;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Form\ThemeFormFileUploadEventSubscriber;
-use SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeReader;
-use SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeReaderInterface;
+use SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeDataReader;
+use SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeDataReaderInterface;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Reader\UserStoreShopThemeDataReader;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Reader\UserStoreShopThemeDataReaderInterface;
 use SprykerDemo\Zed\ShopThemeGui\Communication\Table\ThemeTable;
@@ -192,11 +192,11 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
     }
 
     /**
-     * @return \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeReaderInterface
+     * @return \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeDataReaderInterface
      */
-    public function createActiveShopThemeReader(): ActiveShopThemeReaderInterface
+    public function createActiveShopThemeDataReader(): ActiveShopThemeDataReaderInterface
     {
-        return new ActiveShopThemeReader($this->getShopThemeFacade());
+        return new ActiveShopThemeDataReader($this->getShopThemeFacade());
     }
 
     /**
@@ -205,7 +205,7 @@ class ShopThemeGuiCommunicationFactory extends AbstractCommunicationFactory
     public function createUserStoreShopThemeDataReader(): UserStoreShopThemeDataReaderInterface
     {
         return new UserStoreShopThemeDataReader(
-            $this->createActiveShopThemeReader(),
+            $this->createActiveShopThemeDataReader(),
             $this->getUserFacade(),
         );
     }

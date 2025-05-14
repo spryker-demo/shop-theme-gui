@@ -12,7 +12,7 @@ use Generated\Shared\Transfer\ShopThemeDataTransfer;
 use Generated\Shared\Transfer\ShopThemeTransfer;
 use SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface;
 
-class ActiveShopThemeReader implements ActiveShopThemeReaderInterface
+class ActiveShopThemeDataReader implements ActiveShopThemeDataReaderInterface
 {
     /**
      * @uses \Orm\Zed\ShopTheme\Persistence\Map\SpyShopThemeTableMap::COL_STATUS_ACTIVE
