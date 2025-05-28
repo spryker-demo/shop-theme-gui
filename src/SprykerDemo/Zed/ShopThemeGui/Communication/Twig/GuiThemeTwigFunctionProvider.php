@@ -8,7 +8,7 @@
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Twig;
 
 use Spryker\Shared\Twig\TwigFunctionProvider;
-use SprykerDemo\Zed\ShopThemeGui\Communication\Reader\UserStoreShopThemeDataReaderInterface;
+use SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeDataReaderInterface;
 
 class GuiThemeTwigFunctionProvider extends TwigFunctionProvider
 {
@@ -18,16 +18,16 @@ class GuiThemeTwigFunctionProvider extends TwigFunctionProvider
     protected const FUNCTION_NAME = 'guiTheme';
 
     /**
-     * @var \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\UserStoreShopThemeDataReaderInterface
+     * @var \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeDataReaderInterface
      */
-    protected UserStoreShopThemeDataReaderInterface $userStoreShopThemeDataReader;
+    protected ActiveShopThemeDataReaderInterface $activeShopThemeDataReader;
 
     /**
-     * @param \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\UserStoreShopThemeDataReaderInterface $userStoreShopThemeDataReader
+     * @param \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeDataReaderInterface $activeShopThemeDataReader
      */
-    public function __construct(UserStoreShopThemeDataReaderInterface $userStoreShopThemeDataReader)
+    public function __construct(ActiveShopThemeDataReaderInterface $activeShopThemeDataReader)
     {
-        $this->userStoreShopThemeDataReader = $userStoreShopThemeDataReader;
+        $this->activeShopThemeDataReader = $activeShopThemeDataReader;
     }
 
     /**
@@ -43,7 +43,7 @@ class GuiThemeTwigFunctionProvider extends TwigFunctionProvider
      */
     public function getShopThemeData(): array
     {
-        return $this->userStoreShopThemeDataReader->getShopThemeData()->toArray(true, true);
+        return $this->activeShopThemeDataReader->getShopThemeData()->toArray(true, true);
     }
 
     /**

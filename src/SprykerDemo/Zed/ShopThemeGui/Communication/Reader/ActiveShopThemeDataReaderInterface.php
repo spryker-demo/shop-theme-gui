@@ -12,9 +12,7 @@ use Generated\Shared\Transfer\ShopThemeDataTransfer;
 interface ActiveShopThemeDataReaderInterface
 {
     /**
-     * @param int $idStore
-     *
      * @return \Generated\Shared\Transfer\ShopThemeDataTransfer
      */
-    public function getShopThemeDataByIdStore(int $idStore): ShopThemeDataTransfer;
+    public function getShopThemeData(): ShopThemeDataTransfer;
 }

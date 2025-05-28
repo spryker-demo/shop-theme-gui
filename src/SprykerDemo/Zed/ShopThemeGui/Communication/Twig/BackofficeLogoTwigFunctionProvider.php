@@ -8,7 +8,7 @@
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Twig;
 
 use Spryker\Shared\Twig\TwigFunctionProvider;
-use SprykerDemo\Zed\ShopThemeGui\Communication\Reader\UserStoreShopThemeDataReaderInterface;
+use SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeDataReaderInterface;
 use Twig\Environment;
 
 class BackofficeLogoTwigFunctionProvider extends TwigFunctionProvider
@@ -19,16 +19,16 @@ class BackofficeLogoTwigFunctionProvider extends TwigFunctionProvider
     protected const FUNCTION_NAME = 'backofficeLogo';
 
     /**
-     * @var \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\UserStoreShopThemeDataReaderInterface
+     * @var \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeDataReaderInterface
      */
-    protected UserStoreShopThemeDataReaderInterface $userStoreShopThemeDataReader;
+    protected ActiveShopThemeDataReaderInterface $activeShopThemeDataReader;
 
     /**
-     * @param \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\UserStoreShopThemeDataReaderInterface $userStoreShopThemeDataReader
+     * @param \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ActiveShopThemeDataReaderInterface $activeShopThemeDataReader
      */
-    public function __construct(UserStoreShopThemeDataReaderInterface $userStoreShopThemeDataReader)
+    public function __construct(ActiveShopThemeDataReaderInterface $activeShopThemeDataReader)
     {
-        $this->userStoreShopThemeDataReader = $userStoreShopThemeDataReader;
+        $this->activeShopThemeDataReader = $activeShopThemeDataReader;
     }
 
     /**
@@ -42,7 +42,7 @@ class BackofficeLogoTwigFunctionProvider extends TwigFunctionProvider
         string $class = ''
     ): string {
         return $environment->render('@ShopThemeGui/Partials/backoffice-logo.twig', [
-            'backofficeLogoUrl' => $this->userStoreShopThemeDataReader->getShopThemeData()->getBackofficeLogoUrl(),
+            'backofficeLogoUrl' => $this->activeShopThemeDataReader->getShopThemeData()->getBackofficeLogoUrl(),
             'class' => $class,
         ]);
     }

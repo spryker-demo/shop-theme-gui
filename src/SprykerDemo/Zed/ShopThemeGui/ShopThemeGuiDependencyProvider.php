@@ -11,6 +11,8 @@ use Orm\Zed\ShopTheme\Persistence\SpyShopThemeQuery;
 use Spryker\Zed\Kernel\AbstractBundleDependencyProvider;
 use Spryker\Zed\Kernel\Communication\Form\FormTypeInterface;
 use Spryker\Zed\Kernel\Container;
+use SprykerDemo\Zed\ShopThemeGui\Dependency\Plugin\ShopThemeStoreSourcePluginInterface;
+use SprykerDemo\Zed\ShopThemeGui\Exception\MissingShopThemeStoreSourcePluginException;
 use SprykerDemo\Zed\ShopThemeGui\Exception\MissingStoreRelationFormTypePluginException;
 
 class ShopThemeGuiDependencyProvider extends AbstractBundleDependencyProvider
@@ -33,12 +35,12 @@ class ShopThemeGuiDependencyProvider extends AbstractBundleDependencyProvider
     /**
      * @var string
      */
-    public const FACADE_TRANSLATOR = 'FACADE_TRANSLATOR';
+    public const PLUGIN_SHOP_THEME_STORE_SOURCE = 'PLUGIN_SHOP_THEME_STORE_SOURCE';
 
     /**
      * @var string
      */
-    public const FACADE_USER = 'FACADE_USER';
+    public const FACADE_TRANSLATOR = 'FACADE_TRANSLATOR';
 
     /**
      * @param \Spryker\Zed\Kernel\Container $container
@@ -51,7 +53,7 @@ class ShopThemeGuiDependencyProvider extends AbstractBundleDependencyProvider
         $container = $this->addShopThemeQuery($container);
         $container = $this->addStoreRelationFormTypePlugin($container);
         $container = $this->addTranslatorFacade($container);
-        $container = $this->addUserFacade($container);
+        $container = $this->addShopThemeStoreSourcePlugin($container);
 
         return $container;
     }
@@ -134,12 +136,29 @@ class ShopThemeGuiDependencyProvider extends AbstractBundleDependencyProvider
      *
      * @return \Spryker\Zed\Kernel\Container
      */
-    protected function addUserFacade(Container $container): Container
+    protected function addShopThemeStoreSourcePlugin(Container $container): Container
     {
-        $container->set(static::FACADE_USER, function (Container $container) {
-            return $container->getLocator()->user()->facade();
+        $container->set(static::PLUGIN_SHOP_THEME_STORE_SOURCE, function () {
+            return $this->getShopThemeStoreSourcePlugin();
         });
 
         return $container;
+    }
+
+    /**
+     * @throws \SprykerDemo\Zed\ShopThemeGui\Exception\MissingShopThemeStoreSourcePluginException
+     *
+     * @return \SprykerDemo\Zed\ShopThemeGui\Dependency\Plugin\ShopThemeStoreSourcePluginInterface
+     */
+    protected function getShopThemeStoreSourcePlugin(): ShopThemeStoreSourcePluginInterface
+    {
+        throw new MissingShopThemeStoreSourcePluginException(
+            sprintf(
+                'Missing instance of %s! You need to configure ShopThemeStoreSourcePlugin ' .
+                'in your own ShopThemeGuiDependencyProvider::getShopThemeStoreSourcePlugin() ' .
+                'to be able to manage shop themes.',
+                ShopThemeStoreSourcePluginInterface::class,
+            ),
+        );
     }
 }

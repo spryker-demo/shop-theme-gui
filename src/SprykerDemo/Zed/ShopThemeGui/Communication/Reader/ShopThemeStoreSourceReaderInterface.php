@@ -7,12 +7,12 @@
 
 namespace SprykerDemo\Zed\ShopThemeGui\Communication\Reader;
 
-use Generated\Shared\Transfer\ShopThemeDataTransfer;
+use Generated\Shared\Transfer\StoreTransfer;
 
-interface UserStoreShopThemeDataReaderInterface
+interface ShopThemeStoreSourceReaderInterface
 {
     /**
-     * @return \Generated\Shared\Transfer\ShopThemeDataTransfer
+     * @return \Generated\Shared\Transfer\StoreTransfer|null
      */
-    public function getShopThemeData(): ShopThemeDataTransfer;
+    public function findStore(): ?StoreTransfer;
 }

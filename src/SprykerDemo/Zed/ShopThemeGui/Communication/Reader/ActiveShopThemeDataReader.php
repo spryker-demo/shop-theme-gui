@@ -22,6 +22,11 @@ class ActiveShopThemeDataReader implements ActiveShopThemeDataReaderInterface
     protected const STATUS_ACTIVE = 'active';
 
     /**
+     * @var \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ShopThemeStoreSourceReaderInterface
+     */
+    protected ShopThemeStoreSourceReaderInterface $shopThemeStoreSourceReader;
+
+    /**
      * @var \SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface
      */
     protected ShopThemeFacadeInterface $shopThemeFacade;
@@ -32,22 +37,30 @@ class ActiveShopThemeDataReader implements ActiveShopThemeDataReaderInterface
     protected static array $shopThemeTransfers;
 
     /**
+     * @param \SprykerDemo\Zed\ShopThemeGui\Communication\Reader\ShopThemeStoreSourceReaderInterface $shopThemeStoreSourceReader
      * @param \SprykerDemo\Zed\ShopTheme\Business\ShopThemeFacadeInterface $shopThemeFacade
      */
-    public function __construct(ShopThemeFacadeInterface $shopThemeFacade)
-    {
+    public function __construct(
+        ShopThemeStoreSourceReaderInterface $shopThemeStoreSourceReader,
+        ShopThemeFacadeInterface $shopThemeFacade
+    ) {
+        $this->shopThemeStoreSourceReader = $shopThemeStoreSourceReader;
         $this->shopThemeFacade = $shopThemeFacade;
+
         static::$shopThemeTransfers = [];
     }
 
     /**
-     * @param int $idStore
-     *
      * @return \Generated\Shared\Transfer\ShopThemeDataTransfer
      */
-    public function getShopThemeDataByIdStore(int $idStore): ShopThemeDataTransfer
+    public function getShopThemeData(): ShopThemeDataTransfer
     {
-        $activeShopThemeTransfer = $this->findActiveShopThemeByIdStore($idStore);
+        $storeTransfer = $this->shopThemeStoreSourceReader->findStore();
+        if (!$storeTransfer || !$storeTransfer->getIdStore()) {
+            return new ShopThemeDataTransfer();
+        }
+
+        $activeShopThemeTransfer = $this->findActiveShopThemeByIdStore($storeTransfer->getIdStore());
 
         return $activeShopThemeTransfer && $activeShopThemeTransfer->getShopThemeData() ? $activeShopThemeTransfer->getShopThemeData() : new ShopThemeDataTransfer();
     }
